@@ -60,6 +60,9 @@ function hi(to) {
 }
 </script>
 
+<div style="margin-bottom:10px;">
+    <a class="cbi-button cbi-button-link" href="<%=luci.dispatcher.build_url("admin", "network", "wifi")%>">&#171; 返回无线概览</a>
+</div>
 <form method="post" name="cbi" action="<%=luci.dispatcher.build_url("admin", "network", "wifi", "chip_cfg", devname)%>" enctype="multipart/form-data" onreset="return cbi_validate_reset(this)" onsubmit="return cbi_validate_form(this, '部分字段无效，无法保存值！') && ValidateAllSettings()" autocomplete="false">
     <fieldset class="cbi-section">
         <legend> 芯片配置 - <%=string.split(devname,".")[1]%>

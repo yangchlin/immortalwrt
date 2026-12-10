@@ -119,6 +119,9 @@ function hi(to, devname, vifname)
     <big><strong>请稍候，正在处理请求。</strong></big>
 </div>
 <div id="apcli_body_div">
+    <div style="margin-bottom:10px;">
+        <a class="cbi-button cbi-button-link" href="<%=luci.dispatcher.build_url("admin", "network", "wifi")%>">&#171; 返回无线概览</a>
+    </div>
     <form method="post" name="cbi" action="<%=luci.dispatcher.build_url("admin", "network", "wifi", "apcli_cfg", devname, vifname)%>" enctype="multipart/form-data" onreset="return cbi_validate_reset(this);" onsubmit="return validate_all() && cbi_validate_form(this, '部分字段无效，无法保存值！')" autocomplete="off">
         <fieldset class="cbi-section">
             <legend>AP客户端配置 - <%=vifname and devname.."@"..vifname or devname%>
@@ -404,7 +407,7 @@ function hi(to, devname, vifname)
                                     </td>
                                     <td>
                                         <select name="wps_conf_mode" id="wps_conf_mode" >
-                                            <option value="enr" selected>Enrollee</option>
+                                            <option value="enr" selected>Enrollee（待接入方）</option>
                                         </select>
                                     </td>
                                 </tr>

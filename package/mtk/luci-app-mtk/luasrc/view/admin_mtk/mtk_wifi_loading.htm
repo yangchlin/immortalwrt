@@ -83,7 +83,7 @@ local url = "/"..table.concat(request,'/',5)
     }
 
     window.onbeforeunload = function(evt) {
-        evt.returnValue = "Saved data have not been applied yet! Are you sure?";
+        evt.returnValue = "已保存的数据尚未应用！确定要离开吗？";
         return evt.returnValue;
     }
 </script>

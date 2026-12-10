@@ -884,12 +884,12 @@ mtkwifi.ChannelList_2G_All = {
 mtkwifi.ChannelList_5G_2nd_80MHZ_ALL = {
     {channel=36, text="Ch36(5.180 GHz) - Ch48(5.240 GHz)", chidx=2},
     {channel=52, text="Ch52(5.260 GHz) - Ch64(5.320 GHz)", chidx=6},
-    {channel=-1, text="Channel between 64 100",  chidx=-1},
+    {channel=-1, text="信道 64 与 100 之间",  chidx=-1},
     {channel=100, text="Ch100(5.500 GHz) - Ch112(5.560 GHz)", chidx=10},
     {channel=112, text="Ch116(5.580 GHz) - Ch128(5.640 GHz)", chidx=14},
-    {channel=-1, text="Channel between 128 132", chidx=-1},
+    {channel=-1, text="信道 128 与 132 之间", chidx=-1},
     {channel=132, text="Ch132(5.660 GHz) - Ch144(5.720 GHz)", chidx=18},
-    {channel=-1, text="Channel between 144 149", chidx=-1},
+    {channel=-1, text="信道 144 与 149 之间", chidx=-1},
     {channel=149, text="Ch149(5.745 GHz) - Ch161(5.805 GHz)", chidx=22}
 }
 
@@ -1467,16 +1467,16 @@ function mtkwifi.get_all_devs()
                 end
                 if not vif_name then
                     if tonumber(cfgs.BssidNum) >= 1 then
-                        devs[i].version = "Enable an interface to get the driver version."
+                        devs[i].version = "请启用一个接口以获取驱动版本。"
                     elseif devs[i].apcli and devs[i].apcli["state"] ~= "up" then
-                        devs[i].version = "Enable ApCli interface i.e. "..devs[i].apcli["vifname"].." to get the driver version."
+                        devs[i].version = "请启用 ApCli 接口（"..devs[i].apcli["vifname"].."）以获取驱动版本。"
                     else
-                        devs[i].version = "Add an interface to get the driver version."
+                        devs[i].version = "请添加一个接口以获取驱动版本。"
                     end
                 else
                     local version = mtkwifi.read_pipe("iwpriv "..vif_name.." get_driverinfo")
                     version = version and version:match("Driver version: (.-)\n") or ""
-                    devs[i].version = version ~= "" and version or "Unknown: Incorrect response from version command!"
+                    devs[i].version = version ~= "" and version or "未知：版本命令返回了错误响应！"
                 end
             end
 
@@ -1879,7 +1879,7 @@ function mtkwifi.get_easymesh_al_mac(devRole)
     local r = {}
     local mapd_app_cfgs = mtkwifi.load_profile("/etc/map/1905d.cfg")
     if not mapd_app_cfgs then
-        r['status'] = "Failed to load /etc/map/1905d.cfg file!"
+        r['status'] = "加载 /etc/map/1905d.cfg 文件失败！"
     else
         r['status'] = 'SUCCESS'
         if tonumber(devRole) == 1 then

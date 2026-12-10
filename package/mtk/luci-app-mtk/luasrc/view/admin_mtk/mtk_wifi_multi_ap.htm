@@ -127,7 +127,7 @@
 <% local mtkwifi = require("mtkwifi") %>
 <% if not mtkwifi then %>
     <fieldset class="cbi-section">
-        <legend class="alert-message error">mtkwifi lua module is not available!</legend>
+        <legend class="alert-message error">mtkwifi lua 模块不可用！</legend>
     </fieldset>
 <% else %>
     <%
@@ -156,7 +156,7 @@
 
     <% if not l1dat or not l1 then %>
         <fieldset class="cbi-section">
-            <legend class="alert-message error">l1profile.dat file is not available!</legend>
+            <legend class="alert-message error">l1profile.dat 文件不可用！</legend>
         </fieldset>
     <% else %>
         <%
@@ -177,35 +177,35 @@
 
         <% if not isMapSupported then %>
             <fieldset class="cbi-section">
-                <legend class="alert-message error">EasyMesh feature is not supported for this platform!</legend>
+                <legend class="alert-message error">该平台不支持 EasyMesh 功能！</legend>
             </fieldset>
         <% else %>
 
             <% if not driver_cfgs or not map_cfgs then %>
                 <fieldset class="cbi-section">
-                    <legend class="alert-message error">Profile settings file is not available!</legend>
+                    <legend class="alert-message error">配置文件不可用！</legend>
                 </fieldset>
             <% else %>
                 <div class="alert-message" id="LOADING_MULTI_AP" style="display:none;">
                     <img src="<%=resource%>/icons/loading.svg" alt="" style="vertical-align:middle" />
-                    <big><strong>Please wait.</strong></big>
+                    <big><strong>请稍候。</strong></big>
                 </div>
                 <div id="MULTI_AP_SETTINGS">
                     <fieldset class="cbi-section">
-                        <legend>EasyMesh Configurations
+                        <legend>EasyMesh 配置
 
                         </legend>
                     </fieldset>
                     <ul class="cbi-tabmenu">
                         <li class="cbi-tab" id="map-cfg-tab-basic">
-                            <a href="javascript:hi('basic');this.blur();">Basic</a>
+                            <a href="javascript:hi('basic');this.blur();">基本</a>
                         </li>
                         <% if not appliedMapModeDiff and first_card_cfgs.MapMode == "1" then %>
                             <li class="cbi-tab-disabled" id="map-cfg-tab-adv" style="display:none">
-                                <a href="javascript:hi('adv');this.blur();">Advanced</a>
+                                <a href="javascript:hi('adv');this.blur();">高级</a>
                             </li>
                             <li class="cbi-tab-disabled" id="map-cfg-tab-status" style="display:none">
-                                <a href="javascript:hi('status');this.blur();">Status</a>
+                                <a href="javascript:hi('status');this.blur();">状态</a>
                             </li>
                             <% if cfg_1905d.map_ver ~= "R1" and cfg_1905d.map_ver ~= "R2" then %>
                                 <li class="cbi-tab-disabled" id="map-cfg-tab-priority" style="display:none">
@@ -215,114 +215,117 @@
                         <% end %>
                     </ul>
                     <input type="hidden" name="__activeTab" id="__activeTab" value="basic">
+                    <div style="margin-bottom:10px;">
+                        <a class="cbi-button cbi-button-link" href="<%=luci.dispatcher.build_url("admin", "network", "wifi")%>">&#171; 返回无线概览</a>
+                    </div>
                     <form method="post" name="cbi" action="<%=luci.dispatcher.build_url("admin", "network", "multi_ap", "map_cfg")%>" enctype="multipart/form-data" onsubmit="return validate_all()" autocomplete="off">
                         <table class="cbi-section-table" id="map-cfg-basic">
                             <tr>
-                                <td>EasyMesh Mode</td>
+                                <td>EasyMesh 模式</td>
                                 <td>
                                     <select name="MapMode" id="MapMode" onchange="MapMode_onchange(this.options[this.options.selectedIndex].value)">
-                                        <option value="0" <% if first_card_cfgs.MapMode == "0" then %> selected="selected" <% end %> >Disable</option>
-                                        <option value="1" <% if first_card_cfgs.MapMode == "1" then %> selected="selected" <% end %> >Map Turnkey</option>
+                                        <option value="0" <% if first_card_cfgs.MapMode == "0" then %> selected="selected" <% end %> >禁用</option>
+                                        <option value="1" <% if first_card_cfgs.MapMode == "1" then %> selected="selected" <% end %> >Map Turnkey（一键模式）</option>
                                         <option value="2" <% if first_card_cfgs.MapMode == "2" then %> selected="selected" <% end %> >BS 2.0</option>
-                                        <option value="3" <% if first_card_cfgs.MapMode == "3" then %> selected="selected" <% end %> >API Mode</option>
-                                        <option value="4" <% if first_card_cfgs.MapMode == "4" then %> selected="selected" <% end %> >Cert</option>
+                                        <option value="3" <% if first_card_cfgs.MapMode == "3" then %> selected="selected" <% end %> >API 模式</option>
+                                        <option value="4" <% if first_card_cfgs.MapMode == "4" then %> selected="selected" <% end %> >认证</option>
                                     </select>
                                 </td>
                                 <td></td>
                             </tr>
                             <% if bands >= 3 and first_card_cfgs.MapMode == "1" then %>
                                 <tr id="triband-cfgs" style="display:none">
-                                    <td>Set High/Low Band</td>
+                                    <td>设置高/低频段</td>
                                     <td colspan="2">
-                                        <input type="radio" name="TriBand" id="" value="0" <% if cfg_1905d.radio_band ~= "24G;5GH;5GL" or cfg_1905d.radio_band == "24G;5GL;5GH" then %> checked="checked" <% end %> /> Not Configured
+                                        <input type="radio" name="TriBand" id="" value="0" <% if cfg_1905d.radio_band ~= "24G;5GH;5GL" or cfg_1905d.radio_band == "24G;5GL;5GH" then %> checked="checked" <% end %> /> 未配置
                                         <input type="radio" name="TriBand" id="" value="1" <% if cfg_1905d.radio_band == "24G;5GH;5GL" then %> checked="checked" <% end %> /> 5GHGL
                                         <input type="radio" name="TriBand" id="" value="2" <% if cfg_1905d.radio_band == "24G;5GL;5GH" then %> checked="checked" <% end %> /> 5GLGH
-                                        <span style="font-size: 12px;">(Notes: 5GX5GY, X is first 5G radio band, Y is second 5G radio band)</span>
+                                        <span style="font-size: 12px;">（说明：5GX5GY，X 为第一个 5G 射频频段，Y 为第二个 5G 射频频段）</span>
                                     </td>
                                 </tr>
                             <% end %>
                             <% if first_card_cfgs.MapMode == "1" then %>
                                 <% if mapd_default_cfg.mode then %>
                                     <tr id="device-mode" style="display:none">
-                                        <td>Set Device Mode as</td>
+                                        <td>设置设备模式为</td>
                                         <td>
                                             <select name="mode" id="mode" size="1">
-                                                <option value="0" <% if mapd_user_cfg.mode == "0" then %> selected="selected" <% end %> >Auto</option>
-                                                <option value="1" <% if mapd_user_cfg.mode == "1" then %> selected="selected" <% end %> >Router</option>
-                                                <option value="2" <% if mapd_user_cfg.mode == "2" then %> selected="selected" <% end %> >Bridge</option>
+                                                <option value="0" <% if mapd_user_cfg.mode == "0" then %> selected="selected" <% end %> >自动</option>
+                                                <option value="1" <% if mapd_user_cfg.mode == "1" then %> selected="selected" <% end %> >路由器</option>
+                                                <option value="2" <% if mapd_user_cfg.mode == "2" then %> selected="selected" <% end %> >桥接</option>
                                             </select>
                                         </td>
                                         <td></td>
                                     </tr>
                                     <tr id="current-device-mode" style="display:none">
-                                        <td>Current Device Mode</td>
+                                        <td>当前设备模式</td>
                                         <td>
-                                            <span><strong id="current-dev-mode">Not configured</strong></span>
+                                            <span><strong id="current-dev-mode">未配置</strong></span>
                                         </td>
                                         <td></td>
                                     </tr>
                                 <% end %>
                                 <tr id="device-role" style="display:none">
-                                    <td>Set Device Role as</td>
+                                    <td>设置设备角色为</td>
                                     <td>
                                         <select name="DeviceRole" id="DeviceRole" size="1" onchange="DeviceRole_onchange(this.options[this.options.selectedIndex].value)">
-                                            <option value="0" <% if map_cfgs.DeviceRole == "0" then %> selected="selected" <% end %> >Auto</option>
-                                            <option value="1" <% if map_cfgs.DeviceRole == "1" then %> selected="selected" <% end %> >Controller</option>
-                                            <option value="2" <% if map_cfgs.DeviceRole == "2" then %> selected="selected" <% end %> >Agent</option>
+                                            <option value="0" <% if map_cfgs.DeviceRole == "0" then %> selected="selected" <% end %> >自动</option>
+                                            <option value="1" <% if map_cfgs.DeviceRole == "1" then %> selected="selected" <% end %> >控制器</option>
+                                            <option value="2" <% if map_cfgs.DeviceRole == "2" then %> selected="selected" <% end %> >Agent（代理）</option>
                                         </select>
                                     </td>
                                     <td></td>
                                 </tr>
                                 <tr id="change-device-role" style="display:none">
-                                    <td>Change Device Role</td>
+                                    <td>更改设备角色</td>
                                     <td>
                                         <input name="__ChangeDeviceRole" id="change-dev-role" value="" />
                                     </td>
                                 </tr>
                                 <% if appliedMapModeDiff and appliedMapModeDiff ~= "1" and first_card_cfgs.MapMode == "1" then %>
                                     <tr>
-                                        <td>Reset EasyMesh Settings to default</td>
+                                        <td>恢复 EasyMesh 默认设置</td>
                                         <td colspan="2">
-                                            <input class="cbi-button cbi-button-reset" type="button" value="Load Default Settings" id="resetMap" onClick="resetToDefaultEasyMesh()" />
+                                            <input class="cbi-button cbi-button-reset" type="button" value="加载默认设置" id="resetMap" onClick="resetToDefaultEasyMesh()" />
                                         </td>
                                     </tr>
                                     <tr>
                                     <td class="alert-message" colspan="3">
                                         <strong>
-                                                EasyMesh has not been enabled yet!<br />
-                                                Please click on <em>Save and Apply</em> button to enable the EasyMesh.
+                                                EasyMesh 尚未启用！<br />
+                                                请点击 <em>保存并应用</em> 按钮以启用 EasyMesh。
                                         </strong>
                                     </td>
                                     </tr>
                                 <% end %>
                                 <% if appliedMapModeDiff and appliedMapModeDiff == "1" and first_card_cfgs.MapMode ~= "1" then %>
                                     <tr>
-                                        <td>Reset EasyMesh Settings to default</td>
+                                        <td>恢复 EasyMesh 默认设置</td>
                                         <td colspan="2">
-                                            <input class="cbi-button cbi-button-reset" type="button" value="Load Default Settings" id="resetMap" onClick="resetToDefaultEasyMesh()" />
+                                            <input class="cbi-button cbi-button-reset" type="button" value="加载默认设置" id="resetMap" onClick="resetToDefaultEasyMesh()" />
                                         </td>
                                     </tr>
                                     <tr>
                                     <td class="alert-message" colspan="3">
                                         <strong>
-                                                EasyMesh has not been disabled yet!<br />
-                                                Please click on <em>Save and Apply</em> button to disable the EasyMesh.
+                                                EasyMesh 尚未禁用！<br />
+                                                请点击 <em>保存并应用</em> 按钮以禁用 EasyMesh。
                                         </strong>
                                     </td>
                                     </tr>
                                 <% end %>
                                 <% if not appliedMapModeDiff and first_card_cfgs.MapMode ~= "1" then %>
                                     <tr>
-                                        <td>Reset EasyMesh Settings to default</td>
+                                        <td>恢复 EasyMesh 默认设置</td>
                                         <td colspan="2">
-                                            <input class="cbi-button cbi-button-reset" type="button" value="Load Default Settings" id="resetMap" onClick="resetToDefaultEasyMesh()" />
+                                            <input class="cbi-button cbi-button-reset" type="button" value="加载默认设置" id="resetMap" onClick="resetToDefaultEasyMesh()" />
                                         </td>
                                     </tr>
                                     <tr>
                                     <td class="alert-message" colspan="3">
                                         <strong>
-                                                Other EasyMesh related settings will be displayed only after enabling EasyMesh!<br />
-                                                Please check Enable radio button of EasyMesh and then click on <em>Save and Apply</em> button to enable EasyMesh.
+                                                其他 EasyMesh 相关设置仅在启用 EasyMesh 后才会显示！<br />
+                                                请选中 EasyMesh 的启用单选框，然后点击 <em>保存并应用</em> 按钮以启用 EasyMesh。
                                         </strong>
                                     </td>
                                     </tr>
@@ -330,15 +333,15 @@
                             <% end %>
                             <% if not appliedMapModeDiff and first_card_cfgs.MapMode == "1" then %>
                                 <tr id="current-device-role" style="display:none">
-                                    <td>Current Device Role</td>
+                                    <td>当前设备角色</td>
                                     <td>
-                                        <span><strong id="current-dev-role">Not configured</strong></span>
+                                        <span><strong id="current-dev-role">未配置</strong></span>
                                     </td>
                                     <td></td>
                                 </tr>
                                 <tbody id="map-cfg-back-haul-connection-status-settings" style="display:none">
                                     <tr>
-                                        <td>Back-haul Connection Status </td>
+                                        <td>回传连接状态</td>
                                         <td>
                                             <span id="back-haul-connection-status"</span>
                                         </td>
@@ -346,77 +349,77 @@
                                     </tr>
                                 </tbody>
                                 <tr id="reset-defaults" style="display:none">
-                                    <td>Reset EasyMesh Settings to default</td>
+                                    <td>恢复 EasyMesh 默认设置</td>
                                     <td colspan="2">
-                                        <input class="cbi-button cbi-button-reset" type="button" value="Load Default Settings" id="resetMap" onClick="resetToDefaultEasyMesh()" />
+                                        <input class="cbi-button cbi-button-reset" type="button" value="加载默认设置" id="resetMap" onClick="resetToDefaultEasyMesh()" />
                                     </td>
                                 </tr>
                                 <tbody id="on-boarding" style="display:none">
                                     <tr>
-                                        <td rowspan="2" style="vertical-align:middle">PBC On-boarding</td>
+                                        <td rowspan="2" style="vertical-align:middle">PBC 入网</td>
                                     </tr>
                                     <tr>
                                         <td colspan="2">
-                                            <input class="cbi-button cbi-button-apply" type="button" id="multi-ap-on-board-btn" value="Trigger Wi-Fi On-boarding" onClick="triggerMultiApOnBoarding()" />
-                                            <span> (Wi-Fi will select the back-haul band automatically) </span>
+                                            <input class="cbi-button cbi-button-apply" type="button" id="multi-ap-on-board-btn" value="触发 Wi-Fi 入网" onClick="triggerMultiApOnBoarding()" />
+                                            <span>（Wi-Fi 将自动选择回传频段）</span>
                                         </td>
                                     </tr>
                                 </tbody>
                                 <tbody id="add-dpp-uri" style="display:none">
                                     <tr>
-                                        <td rowspan="2" style="vertical-align:middle">Add DPP URI</td>
+                                        <td rowspan="2" style="vertical-align:middle">添加 DPP URI</td>
                                         <td colspan="2">
                                             <input id="dpp-uri" value="" name="dpp-uri"></input>
                                         </td>
                                     </tr>
                                     <tr>
                                         <td colspan="2">
-                                            <input class="cbi-button cbi-button-apply" type="button" id="submit-dpp-uri" value="Submit DPP URI" onClick="addDPPURI()" />
+                                            <input class="cbi-button cbi-button-apply" type="button" id="submit-dpp-uri" value="提交 DPP URI" onClick="addDPPURI()" />
                                         </td>
                                     </tr>
                                 </tbody>
                                 <tbody id="display-bootstrapping-uri" style="display:none">
                                     <tr>
-                                        <td rowspan="2" style="vertical-align:middle">Display Bootstrapping URIs</td>
+                                        <td rowspan="2" style="vertical-align:middle">显示引导 URI</td>
                                     </tr>
                                     <tr>
                                         <td colspan="2">
-                                            <input class="cbi-button cbi-button-apply" type="button" id="display-bootstrapping-uri" value="Display Bootstrapping URIs" onClick="visit_url('<%=luci.dispatcher.build_url("admin", "network", "multi_ap", "display_bootstrapping_uri")%>')" />
+                                            <input class="cbi-button cbi-button-apply" type="button" id="display-bootstrapping-uri" value="显示引导 URI" onClick="visit_url('<%=luci.dispatcher.build_url("admin", "network", "multi_ap", "display_bootstrapping_uri")%>')" />
                                         </td>
                                     </tr>
                                 </tbody>
                                 <tbody id="dpp-onboarding" style="display:none">
                                     <tr>
-                                        <td rowspan="2" style="vertical-align:middle">DPP Onboarding</td>
+                                        <td rowspan="2" style="vertical-align:middle">DPP 入网</td>
                                     </tr>
                                     <tr>
                                         <td >
-                                            <input class="cbi-button cbi-button-apply" type="button" id="start-dpp-onboarding" value="Start DPP Onboarding" onClick="visit_url('<%=luci.dispatcher.build_url("admin", "network", "multi_ap", "start_dpp_onboarding")%>')" />
+                                            <input class="cbi-button cbi-button-apply" type="button" id="start-dpp-onboarding" value="开始 DPP 入网" onClick="visit_url('<%=luci.dispatcher.build_url("admin", "network", "multi_ap", "start_dpp_onboarding")%>')" />
                                         </td>
                                     </tr>
                                 </tbody>
                                 <tbody id="generate-dpp-uri" style="display:none">
                                     <tr>
-                                        <td rowspan="2" style="vertical-align:middle">Generate DPP URI</td>
+                                        <td rowspan="2" style="vertical-align:middle">生成 DPP URI</td>
                                     </tr>
                                     <tr>
                                         <td colspan="2">
-                                            <input class="cbi-button cbi-button-apply" type="button" id="generate-dpp-uri" value="Generate DPP URI" onClick="visit_url('<%=luci.dispatcher.build_url("admin", "network", "multi_ap", "generate_dpp_uri")%>')" />
+                                            <input class="cbi-button cbi-button-apply" type="button" id="generate-dpp-uri" value="生成 DPP URI" onClick="visit_url('<%=luci.dispatcher.build_url("admin", "network", "multi_ap", "generate_dpp_uri")%>')" />
                                         </td>
                                     </tr>
                                 </tbody>
                                 <tbody id="retrive-dpp-uri" style="display:none">
                                     <tr>
-                                        <td rowspan="3" style="vertical-align:middle">Retrive DPP URI</td>
+                                        <td rowspan="3" style="vertical-align:middle">获取 DPP URI</td>
                                     </tr>
                                     <tr>
                                         <td colspan="2">
-                                            <input class="cbi-button cbi-button-apply" type="button" id="retrive-dpp-uri" value="Retrive DPP URI" onClick="retriveDPPURI()" />
+                                            <input class="cbi-button cbi-button-apply" type="button" id="retrive-dpp-uri" value="获取 DPP URI" onClick="retriveDPPURI()" />
                                         </td>
                                     </tr>
                                     <tr >
                                         <td rowspan="2" colspan="2" >
-                                            <input type="text" id="show-retrive-dpp-uri" value="Show DPP URI"  />
+                                            <input type="text" id="show-retrive-dpp-uri" value="显示 DPP URI"  />
                                         </td>
                                     </tr>
                                 </tbody>
@@ -424,8 +427,8 @@
                                     <tr id="MeshSREnable" style="display:none" >
                                         <td>Mesh SR</td>
                                         <td>
-                                            <input type="radio" name="MeshSREnable" value="1" <% if mapd_user_cfg.MeshSREnable == "1" then %> checked="checked"<% end %> /> Enable
-                                            <input type="radio" name="MeshSREnable" value="0" <% if mapd_user_cfg.MeshSREnable == "0" then %> checked="checked"<% end %> /> Disable
+                                            <input type="radio" name="MeshSREnable" value="1" <% if mapd_user_cfg.MeshSREnable == "1" then %> checked="checked"<% end %> /> 启用
+                                            <input type="radio" name="MeshSREnable" value="0" <% if mapd_user_cfg.MeshSREnable == "0" then %> checked="checked"<% end %> /> 禁用
                                         </td>
                                         <td></td>
                                     </tr>
@@ -433,38 +436,38 @@
                                 <tr id="current-dev-role-during-not-configured-msg">
                                    <td class="alert-message" colspan="3">
                                        <strong>
-                                            Other EasyMesh related settings will be displayed once Device Role is configured.
+                                            配置设备角色后，将显示其他 EasyMesh 相关设置。
                                        </strong>
                                    </td>
                                 </tr>
                                 <tbody id="map-cfg-basic-dev-role-configured-settings" style="display:none">
                                     <tr id="runtime-topo" style="display:none">
-                                        <td>Runtime Topology</td>
+                                        <td>运行时拓扑</td>
                                         <td colspan="2">
-                                            <input class="cbi-button cbi-button-apply" type="button" id="display-runtime-topology-btn" value="Display Runtime Topology" onClick="displayRuntimeTopology()" />
+                                            <input class="cbi-button cbi-button-apply" type="button" id="display-runtime-topology-btn" value="显示运行时拓扑" onClick="displayRuntimeTopology()" />
                                         </td>
                                     </tr>
                                     <tr id="steering" style="display:none">
-                                        <td>Steering</td>
+                                        <td>引导</td>
                                         <td>
-                                            <input type="radio" name="SteerEnable" id="SteerEnable" value="1" <% if map_cfgs.SteerEnable == "1" then %> checked="checked"<% end %> /> Enable
-                                            <input type="radio" name="SteerEnable" id="SteerEnable" value="0" <% if map_cfgs.SteerEnable ~= "1" then %> checked="checked"<% end %> /> Disable
+                                            <input type="radio" name="SteerEnable" id="SteerEnable" value="1" <% if map_cfgs.SteerEnable == "1" then %> checked="checked"<% end %> /> 启用
+                                            <input type="radio" name="SteerEnable" id="SteerEnable" value="0" <% if map_cfgs.SteerEnable ~= "1" then %> checked="checked"<% end %> /> 禁用
                                         </td>
                                         <td></td>
                                     </tr>
                                     <tbody id="map-cfg-basic-wireless-bh-preference" style="display:none">
                                         <% if bands >= 3 and (not is_7800) then %>
                                             <tr>
-                                                <td rowspan="4" style="vertical-align:middle">Wireless Back-haul Preference</td>
+                                                <td rowspan="4" style="vertical-align:middle">无线回传优先级</td>
                                                 <td>
                                                     <span>2G</span>
                                                 </td>
                                                 <td>
                                                     <select name="BhPriority2G" id="BhPriority2G" size="1">
-                                                        <option value="0" <% if map_cfgs.BhPriority2G == "0" then %> selected="selected" <% end %>>Disable</option>
-                                                        <option value="1" <% if map_cfgs.BhPriority2G == "1" then %> selected="selected" <% end %>>High</option>
-                                                        <option value="2" <% if map_cfgs.BhPriority2G == "2" then %> selected="selected" <% end %>>Medium</option>
-                                                        <option value="3" <% if map_cfgs.BhPriority2G == "3" then %> selected="selected" <% end %>>Low</option>
+                                                        <option value="0" <% if map_cfgs.BhPriority2G == "0" then %> selected="selected" <% end %>>禁用</option>
+                                                        <option value="1" <% if map_cfgs.BhPriority2G == "1" then %> selected="selected" <% end %>>高</option>
+                                                        <option value="2" <% if map_cfgs.BhPriority2G == "2" then %> selected="selected" <% end %>>中</option>
+                                                        <option value="3" <% if map_cfgs.BhPriority2G == "3" then %> selected="selected" <% end %>>低</option>
                                                     </select>
                                                 </td>
                                             </tr>
@@ -474,10 +477,10 @@
                                                 </td>
                                                 <td>
                                                     <select name="BhPriority5GH" id="BhPriority5GH" size="1">
-                                                        <option value="0" <% if map_cfgs.BhPriority5GH == "0" then %> selected="selected" <% end %>>Disable</option>
-                                                        <option value="1" <% if map_cfgs.BhPriority5GH == "1" then %> selected="selected" <% end %>>High</option>
-                                                        <option value="2" <% if map_cfgs.BhPriority5GH == "2" then %> selected="selected" <% end %>>Medium</option>
-                                                        <option value="3" <% if map_cfgs.BhPriority5GH == "3" then %> selected="selected" <% end %>>Low</option>
+                                                        <option value="0" <% if map_cfgs.BhPriority5GH == "0" then %> selected="selected" <% end %>>禁用</option>
+                                                        <option value="1" <% if map_cfgs.BhPriority5GH == "1" then %> selected="selected" <% end %>>高</option>
+                                                        <option value="2" <% if map_cfgs.BhPriority5GH == "2" then %> selected="selected" <% end %>>中</option>
+                                                        <option value="3" <% if map_cfgs.BhPriority5GH == "3" then %> selected="selected" <% end %>>低</option>
                                                     </select>
                                                 </td>
                                             </tr>
@@ -487,30 +490,30 @@
                                                 </td>
                                                 <td>
                                                     <select name="BhPriority5GL" id="BhPriority5GL" size="1">
-                                                        <option value="0" <% if map_cfgs.BhPriority5GL == "0" then %> selected="selected" <% end %>>Disable</option>
-                                                        <option value="1" <% if map_cfgs.BhPriority5GL == "1" then %> selected="selected" <% end %>>High</option>
-                                                        <option value="2" <% if map_cfgs.BhPriority5GL == "2" then %> selected="selected" <% end %>>Medium</option>
-                                                        <option value="3" <% if map_cfgs.BhPriority5GL == "3" then %> selected="selected" <% end %>>Low</option>
+                                                        <option value="0" <% if map_cfgs.BhPriority5GL == "0" then %> selected="selected" <% end %>>禁用</option>
+                                                        <option value="1" <% if map_cfgs.BhPriority5GL == "1" then %> selected="selected" <% end %>>高</option>
+                                                        <option value="2" <% if map_cfgs.BhPriority5GL == "2" then %> selected="selected" <% end %>>中</option>
+                                                        <option value="3" <% if map_cfgs.BhPriority5GL == "3" then %> selected="selected" <% end %>>低</option>
                                                     </select>
                                                 </td>
                                             </tr>
                                             <tr>
                                                 <td colspan="2">
-                                                    <input class="cbi-button cbi-button-apply" type="button" id="apply-triband-bh-priority-btn" value="Apply Wireless Back-haul Priority" onClick="applyTriBandBhPriority()" />
+                                                    <input class="cbi-button cbi-button-apply" type="button" id="apply-triband-bh-priority-btn" value="应用无线回传优先级" onClick="applyTriBandBhPriority()" />
                                                 </td>
                                             </tr>
                                         <% else %>
                                             <tr>
-                                                <td rowspan="4" style="vertical-align:middle">Wireless Back-haul Preference</td>
+                                                <td rowspan="4" style="vertical-align:middle">无线回传优先级</td>
                                                 <td>
                                                     <span>2G</span>
                                                 </td>
                                                 <td>
                                                     <select name="BhPriority2G" id="BhPriority2G" size="1">
-                                                        <option value="0" <% if map_cfgs.BhPriority2G == "0" then %> selected="selected" <% end %>>Disable</option>
-                                                        <option value="1" <% if map_cfgs.BhPriority2G == "1" then %> selected="selected" <% end %>>High</option>
-                                                        <option value="2" <% if map_cfgs.BhPriority2G == "2" then %> selected="selected" <% end %>>Medium</option>
-                                                        <option value="3" <% if map_cfgs.BhPriority2G == "3" then %> selected="selected" <% end %>>Low</option>
+                                                        <option value="0" <% if map_cfgs.BhPriority2G == "0" then %> selected="selected" <% end %>>禁用</option>
+                                                        <option value="1" <% if map_cfgs.BhPriority2G == "1" then %> selected="selected" <% end %>>高</option>
+                                                        <option value="2" <% if map_cfgs.BhPriority2G == "2" then %> selected="selected" <% end %>>中</option>
+                                                        <option value="3" <% if map_cfgs.BhPriority2G == "3" then %> selected="selected" <% end %>>低</option>
                                                     </select>
                                                 </td>
                                             </tr>
@@ -520,10 +523,10 @@
                                                 </td>
                                                 <td>
                                                     <select name="BhPriority5GL" id="BhPriority5GL" size="1">
-                                                        <option value="0" <% if map_cfgs.BhPriority5GL == "0" then %> selected="selected" <% end %>>Disable</option>
-                                                        <option value="1" <% if map_cfgs.BhPriority5GL == "1" then %> selected="selected" <% end %>>High</option>
-                                                        <option value="2" <% if map_cfgs.BhPriority5GL == "2" then %> selected="selected" <% end %>>Medium</option>
-                                                        <option value="3" <% if map_cfgs.BhPriority5GL == "3" then %> selected="selected" <% end %>>Low</option>
+                                                        <option value="0" <% if map_cfgs.BhPriority5GL == "0" then %> selected="selected" <% end %>>禁用</option>
+                                                        <option value="1" <% if map_cfgs.BhPriority5GL == "1" then %> selected="selected" <% end %>>高</option>
+                                                        <option value="2" <% if map_cfgs.BhPriority5GL == "2" then %> selected="selected" <% end %>>中</option>
+                                                        <option value="3" <% if map_cfgs.BhPriority5GL == "3" then %> selected="selected" <% end %>>低</option>
                                                     </select>
                                                 </td>
                                             </tr>
@@ -535,10 +538,10 @@
                                                     </td>
                                                     <td>
                                                         <select name="BhPriority6G" id="BhPriority6G" size="1">
-                                                            <option value="0" <% if map_cfgs.BhPriority6G == "0" then %> selected="selected" <% end %>>Disable</option>
-                                                            <option value="1" <% if map_cfgs.BhPriority6G == "1" then %> selected="selected" <% end %>>High</option>
-                                                            <option value="2" <% if map_cfgs.BhPriority6G == "2" then %> selected="selected" <% end %>>Medium</option>
-                                                            <option value="3" <% if map_cfgs.BhPriority6G == "3" then %> selected="selected" <% end %>>Low</option>
+                                                            <option value="0" <% if map_cfgs.BhPriority6G == "0" then %> selected="selected" <% end %>>禁用</option>
+                                                            <option value="1" <% if map_cfgs.BhPriority6G == "1" then %> selected="selected" <% end %>>高</option>
+                                                            <option value="2" <% if map_cfgs.BhPriority6G == "2" then %> selected="selected" <% end %>>中</option>
+                                                            <option value="3" <% if map_cfgs.BhPriority6G == "3" then %> selected="selected" <% end %>>低</option>
                                                         </select>
                                                     </td>
                                                 </tr>
@@ -546,7 +549,7 @@
 
                                             <tr>
                                                 <td colspan="2">
-                                                    <input class="cbi-button cbi-button-apply" type="button" id="apply-bh-priority-btn" value="Apply Wireless Back-haul Priority" onClick="applyBhPriority()" />
+                                                    <input class="cbi-button cbi-button-apply" type="button" id="apply-bh-priority-btn" value="应用无线回传优先级" onClick="applyBhPriority()" />
                                                 </td>
                                             </tr>
                                         <% end %>
@@ -558,23 +561,23 @@
                             <table class="cbi-section-table" id="map-cfg-adv" style="display:none">
                                 <tbody>
                                     <tr class="divide_line">
-                                        <td>AL_MAC</td>
+                                        <td>AL-MAC</td>
                                         <td>
                                             <span id="al_mac"></span>
                                         </td>
                                         <td></td>
                                     </tr>
                                     <tr class="divide_line">
-                                        <td>Up-link AP Selection</td>
+                                        <td>上行 AP 选择</td>
                                         <td colspan="2">
-                                            <input class="cbi-button cbi-button-apply" type="button" id="uplink-ap-selection-btn" value="Trigger Up-link AP Selection" onClick="triggerUplinkApSelection()" />
+                                            <input class="cbi-button cbi-button-apply" type="button" id="uplink-ap-selection-btn" value="触发上行 AP 选择" onClick="triggerUplinkApSelection()" />
                                         </td>
                                     </tr>
                                 </tbody>
                                 <tbody id="map-cfg-adv-controller-settings">
                                     <% if cfg_1905d.map_ver ~= "R1" then %>
                                         <tr>
-                                            <td rowspan="2" style="vertical-align:middle">Channel Statistics</td>
+                                            <td rowspan="2" style="vertical-align:middle">信道统计</td>
                                             <td>
                                                 <select id="get-devices" size="1" style="width:100%">
                                                 </select>
@@ -582,7 +585,7 @@
                                             <td>
                                                 <% if is_7800 then %>
                                                     <select id="ch-sta-band">
-                                                        <option value="">Choose Band</option>
+                                                        <option value="">选择频段</option>
                                                         <option value="1">2G</option>
                                                         <option value="2">5G</option>
                                                         <% if isinclude_6G then %>
@@ -590,36 +593,36 @@
                                                         <% end %>
                                                     </select>
                                                 <% else %>
-                                                    <input class="cbi-button cbi-button-apply" type="button" value="Trigger Channel Scan" onClick="triggerChannelScan()" />
+                                                    <input class="cbi-button cbi-button-apply" type="button" value="触发信道扫描" onClick="triggerChannelScan()" />
                                                 <% end %>
                                             </td>
                                         </tr>
                                         <tr  class="divide_line">
                                             <% if is_7800 then %>
                                             <td>
-                                                <input class="cbi-button cbi-button-apply" type="button" value="Trigger Channel Scan" onClick="triggerChannelScan()" />
+                                                <input class="cbi-button cbi-button-apply" type="button" value="触发信道扫描" onClick="triggerChannelScan()" />
                                             </td>
                                             <% end %>
                                             <td colspan="2">
-                                                <input class="cbi-button cbi-button-apply" type="button" id="display_channel_scan_btn" value="Display Channel Scan Result" onclick="displayChannelScanResult()">
+                                                <input class="cbi-button cbi-button-apply" type="button" id="display_channel_scan_btn" value="显示信道扫描结果" onclick="displayChannelScanResult()">
                                             </td>
                                         </tr>
                                     <% end %>
                                     <tr class="divide_line">
-                                        <td>BSS Configurations Renew</td>
+                                        <td>BSS 配置更新</td>
                                         <td>
-                                            <input class="cbi-button cbi-button-edit" type="button" value="Configure BSS" onClick="configBss()" />
+                                            <input class="cbi-button cbi-button-edit" type="button" value="配置 BSS" onClick="configBss()" />
                                         </td>
                                         <td></td>
                                     </tr>
                                     <tr>
-                                        <td rowspan="<% if is_7800 then %>5<% else %>4<% end %>"  style="vertical-align:middle">Channel Utilization Threshold</td>
+                                        <td rowspan="<% if is_7800 then %>5<% else %>4<% end %>"  style="vertical-align:middle">信道利用率阈值</td>
                                         <td>
                                             <span>2G</span>
                                         </td>
                                         <td>
                                             <input type="text" id="CUOverloadTh_2G" name="CUOverloadTh_2G" value="<%=mapd_string_cfg.CUOverloadTh_2G%>" />
-                                            <span> Range: 0 to 100 %</span>
+                                            <span> 范围：0 到 100 %</span>
                                         </td>
                                     </tr>
                                     <tr>
@@ -628,7 +631,7 @@
                                         </td>
                                         <td>
                                             <input type="text" id="CUOverloadTh_5G_L" name="CUOverloadTh_5G_L" value="<%=mapd_string_cfg.CUOverloadTh_5G_L%>" />
-                                            <span> Range: 0 to 100 %</span>
+                                            <span> 范围：0 到 100 %</span>
                                         </td>
                                     </tr>
                                     <tr>
@@ -637,7 +640,7 @@
                                         </td>
                                         <td>
                                             <input type="text" id="CUOverloadTh_5G_H" name="CUOverloadTh_5G_H" value="<%=mapd_string_cfg.CUOverloadTh_5G_H%>" />
-                                            <span> Range: 0 to 100 %</span>
+                                            <span> 范围：0 到 100 %</span>
                                         </td>
                                     </tr>
                                     <% if is_7800 then %>
@@ -647,30 +650,30 @@
                                         </td>
                                         <td>
                                             <input type="text" id="CUOverloadTh_6G" name="CUOverloadTh_6G" value="<%=mapd_string_cfg.CUOverloadTh_6G%>" />
-                                            <span> Range: 0 to 100 %</span>
+                                            <span> 范围：0 到 100 %</span>
                                         </td>
                                     </tr>
                                     <% end %>
                                     <tr class="divide_line">
                                         <td colspan="2">
-                                            <input class="cbi-button cbi-button-apply" type="button" id="apply-channel-utilization-th-btn" value="Apply Channel Utilization Threshold" onClick="applyChannelUtilizationTh()" />
+                                            <input class="cbi-button cbi-button-apply" type="button" id="apply-channel-utilization-th-btn" value="应用信道利用率阈值" onClick="applyChannelUtilizationTh()" />
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td rowspan="2"  style="vertical-align:middle">AP Steering RSSI Threshold</td>
+                                        <td rowspan="2"  style="vertical-align:middle">AP 引导 RSSI 阈值</td>
                                         <td>
                                             <input type="text" id="APSteerRssiTh" name="APSteerRssiTh" value="<%=map_cfgs.APSteerRssiTh%>" />
-                                            <span> Range: -90 to 0 Unit: dbm</span>
+                                            <span> 范围：-90 到 0 单位：dBm</span>
                                         </td>
                                         <td></td>
                                     </tr>
                                     <tr  class="divide_line">
                                         <td colspan="2">
-                                            <input class="cbi-button cbi-button-apply" type="button" id="apply-rssi-th-btn" value="Apply RSSI Threshold" onClick="applyRssiTh()" />
+                                            <input class="cbi-button cbi-button-apply" type="button" id="apply-rssi-th-btn" value="应用 RSSI 阈值" onClick="applyRssiTh()" />
                                         </td>
                                     </tr>
                                     <tr class="divide_line">
-                                        <td rowspan="<% if is_7800 then %>2<% else %>1<% end %>" style="vertical-align:middle">User Preferred Channel</td>
+                                        <td rowspan="<% if is_7800 then %>2<% else %>1<% end %>" style="vertical-align:middle">用户首选信道</td>
                                         <td>
                                             <select id="get-preferred-channel" size="1" style="width:100%">
                                             </select>
@@ -678,7 +681,7 @@
                                         <td>
                                             <% if is_7800 then %>
                                                 <select id="ch-user-band" onchange="prep_channel_dropdown(this.value)">
-                                                    <option value="">Choose Band</option>
+                                                    <option value="">选择频段</option>
                                                     <option value="1">2G</option>
                                                     <option value="2">5G</option>
                                                     <% if isinclude_6G then %>
@@ -686,36 +689,36 @@
                                                     <% end %>
                                                 </select>
                                             <% else %>
-                                                <input class="cbi-button cbi-button-apply" type="button" title="User Preferred Channel takes precedence over Channel Planning " value="Apply User Preferred Channel" onClick="applyUserPreferredChannel()" />
+                                                <input class="cbi-button cbi-button-apply" type="button" title="用户首选信道优先于信道规划 " value="应用用户首选信道" onClick="applyUserPreferredChannel()" />
                                             <% end %>
                                         </td>
                                     </tr>
                                     <% if is_7800 then %>
                                         <tr  class="divide_line">
                                             <td>
-                                                <input class="cbi-button cbi-button-apply" type="button" title="User Preferred Channel takes precedence over Channel Planning " value="Apply User Preferred Channel" onClick="applyUserPreferredChannel()" />
+                                                <input class="cbi-button cbi-button-apply" type="button" title="用户首选信道优先于信道规划 " value="应用用户首选信道" onClick="applyUserPreferredChannel()" />
                                             </td>
                                         </tr>
                                     <% end %>
                                     
                                     <% if not is_7800 then %>
-                                        <tr><td rowspan="2" style="vertical-align:middle">Channel Planning</td>
-                                            <td>Channel</td>
+                                        <tr><td rowspan="2" style="vertical-align:middle">信道规划</td>
+                                            <td>信道</td>
                                             <td>
                                                 <input type="text" id="channel-setting" name="channel_setting" />
                                             </td>
                                         </tr>
                                         <tr class="divide_line">
                                             <td colspan="2">
-                                                <input class="cbi-button cbi-button-apply" type="button" id="apply-channel-setting-btn" value="Apply Channel setting" onClick="applyChannelSetting_plan()" />
+                                                <input class="cbi-button cbi-button-apply" type="button" id="apply-channel-setting-btn" value="应用信道设置" onClick="applyChannelSetting_plan()" />
                                             </td>
                                         </tr>
                                     <% end %>
                                     <% if cfg_1905d.map_ver ~= "R1" then %>
-                                        <tr><td rowspan="2" style="vertical-align:middle">Channel Planning <% if not is_7800 then %>R2<% end %></td>
+                                        <tr><td rowspan="2" style="vertical-align:middle">信道规划 <% if not is_7800 then %>R2<% end %></td>
                                             <td>
                                                 <select id="ch-band">
-                                                    <option value="">Choose Band</option>
+                                                    <option value="">选择频段</option>
                                                     <option value="1">2G</option>
                                                     <% if bands >= 3 and (not is_7800) then %>
                                                         <option value="2">5GL</option>
@@ -731,66 +734,66 @@
                                                 </select>
                                             </td>
                                             <td>
-                                                <input class="cbi-button cbi-button-apply" type="button" value="Trigger Channel Planning <% if not is_7800 then %>R2<% end %>" onClick="triggerChannelPlanningR2()" />
-                                                <% if is_7800 then %>Please wait three minutes to trigger after reboot<% end %>
+                                                <input class="cbi-button cbi-button-apply" type="button" value="触发信道规划 <% if not is_7800 then %>R2<% end %>" onClick="triggerChannelPlanningR2()" />
+                                                <% if is_7800 then %>重启后请等待三分钟再触发<% end %>
                                             </td>
                                         </tr>
                                         <tr  class="divide_line">
                                             <td>
-                                                <input class="cbi-button cbi-button-apply" type="button" id="display-channel-setting-r2-btn" value="Display Channel Scan Result" onClick="displayChannelScanResult()"/>
+                                                <input class="cbi-button cbi-button-apply" type="button" id="display-channel-setting-r2-btn" value="显示信道扫描结果" onClick="displayChannelScanResult()"/>
                                             </td>
                                             <td>
-                                                <input class="cbi-button cbi-button-apply" type="button" id="display-channel-planning-score-btn" value="Display Channel Planning Score" onClick="displayChannelPlanningScore()"/>
+                                                <input class="cbi-button cbi-button-apply" type="button" id="display-channel-planning-score-btn" value="显示信道规划评分" onClick="displayChannelPlanningScore()"/>
                                             </td>
                                         </tr>
                                     <% end %>
                                     <% if bands >= 3 and (not is_7800) then %>
                                         <tr>
-                                            <td rowspan="5" style="vertical-align:middle">Channel Force Switching </td>
-                                            <td>Target  AL-MAC</td>
+                                            <td rowspan="5" style="vertical-align:middle">信道强制切换</td>
+                                            <td>目标 AL-MAC</td>
                                             <td>
                                                 <input type="text" id="mandate-steering-agent-almac" />
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>2G Channel</td>
+                                            <td>2G 信道</td>
                                             <td>
                                                 <input type="text" id="channel-setting-2g" name="channel_setting" />
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>5GH Channel</td>
+                                            <td>5GH 信道</td>
                                             <td>
                                                 <input type="text" id="channel-setting-5gh" name="channel_setting_5gh" />
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>5GL Channel</td>
+                                            <td>5GL 信道</td>
                                             <td>
                                                 <input type="text" id="channel-setting-5gl" name="channel_setting_5gl" />
                                             </td>
                                         </tr>
                                         <tr>
                                             <td colspan="2">
-                                                <input class="cbi-button cbi-button-apply" type="button" id="apply-channel-setting_forswitch-btn" value="Apply Channel setting" onClick="applyChannelSetting_forceswitch()" />
+                                                <input class="cbi-button cbi-button-apply" type="button" id="apply-channel-setting_forswitch-btn" value="应用信道设置" onClick="applyChannelSetting_forceswitch()" />
                                            </td>
                                         </tr>
                                     <% else %>
                                         <tr>
-                                            <td rowspan="<% if is_7800 then %>5<% else %>4<% end %>" style="vertical-align:middle">Channel Force Switching </td>
-                                            <td>Target  AL-MAC</td>
+                                            <td rowspan="<% if is_7800 then %>5<% else %>4<% end %>" style="vertical-align:middle">信道强制切换</td>
+                                            <td>目标 AL-MAC</td>
                                             <td>
                                                 <input type="text" id="mandate-steering-agent-almac" />
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>2G Channel</td>
+                                            <td>2G 信道</td>
                                             <td>
                                                 <input type="text" id="channel-setting-2g" name="channel_setting" />
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>5G Channel</td>
+                                            <td>5G 信道</td>
                                             <td>
                                             <input type="text" id="channel-setting-5gl" name="channel_setting" />
                                             </td>
@@ -798,7 +801,7 @@
                                         <% if is_7800 then %>
                                             <% if isinclude_6G then %>
                                                 <tr>
-                                                    <td>6G Channel</td>
+                                                    <td>6G 信道</td>
                                                     <td>
                                                         <input type="text" id="channel-setting-6g" name="channel_setting" />
                                                     </td>
@@ -807,50 +810,50 @@
                                         <% end %>
                                         <tr  class="divide_line">
                                             <td colspan="2">
-                                                <input class="cbi-button cbi-button-apply" type="button" id="apply-channel-setting_forswitch-btn" value="Apply Channel setting" onClick="applyChannelSetting_forceswitch()" />
+                                                <input class="cbi-button cbi-button-apply" type="button" id="apply-channel-setting_forswitch-btn" value="应用信道设置" onClick="applyChannelSetting_forceswitch()" />
                                             </td>
                                         </tr>
                                     <% end %>
                                     <tr>
-                                        <td rowspan="3" style="vertical-align:middle">Mandate Steering on Agent</td>
+                                        <td rowspan="3" style="vertical-align:middle">在 Agent 上强制引导</td>
                                         <td>STA MAC</td>
                                         <td>
                                             <input type="text" id="mandate-steering-agent-sta-mac" />
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td>Target BSSID</td>
+                                        <td>目标 BSSID</td>
                                         <td>
                                             <input type="text" id="mandate-steering-agent-target-bssid" />
                                         </td>
                                     </tr>
                                     <tr  class="divide_line">
                                         <td colspan="2">
-                                            <input class="cbi-button cbi-button-apply" type="button" id="mandate-steering-agent-apply" value="Trigger Mandate Steering on Agent" onClick="triggerMandateSteeringOnAgent()" />
+                                            <input class="cbi-button cbi-button-apply" type="button" id="mandate-steering-agent-apply" value="在 Agent 上触发强制引导" onClick="triggerMandateSteeringOnAgent()" />
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td rowspan="3" style="vertical-align:middle">Back-haul Steering</td>
-                                        <td>Back-haul MAC</td>
+                                        <td rowspan="3" style="vertical-align:middle">回传引导</td>
+                                        <td>回传 MAC</td>
                                         <td>
                                             <input type="text" id="back-haul-steering-mac" />
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td>Target BSSID</td>
+                                        <td>目标 BSSID</td>
                                         <td>
                                             <input type="text" id="back-haul-steering-target-bssid" />
                                         </td>
                                     </tr>
                                     <tr  class="divide_line">
                                         <td colspan="2">
-                                            <input class="cbi-button cbi-button-apply" type="button" id="back-haul-steering-apply" value="Trigger Back-haul Steering" onClick="triggerBackHaulSteering()" />
+                                            <input class="cbi-button cbi-button-apply" type="button" id="back-haul-steering-apply" value="触发回传引导" onClick="triggerBackHaulSteering()" />
                                         </td>
                                     </tr>
                                 </tbody>
                                 <tbody>
                                     <tr>
-                                        <td rowspan="2" style="vertical-align:middle">Trigger WPS at front-haul BSS of an Agent</td>
+                                        <td rowspan="2" style="vertical-align:middle">在 Agent 的前传 BSS 上触发 WPS</td>
                                         <td>Agent AL-MAC</td>
                                         <td>
                                             <input type="text" id="trigger-wps-fh-agent-al-mac" />
@@ -858,20 +861,20 @@
                                     </tr>
                                     <tr  class="divide_line">
                                         <td colspan="2">
-                                            <input class="cbi-button cbi-button-apply" type="button" id="trigger-wps-fh-agent-apply" value="Trigger WPS at Front-haul BSS of an Agent" onClick="triggerWpsFhAgent()" />
+                                            <input class="cbi-button cbi-button-apply" type="button" id="trigger-wps-fh-agent-apply" value="在 Agent 的前传 BSS 上触发 WPS" onClick="triggerWpsFhAgent()" />
                                         </td>
                                     </tr>
                                     <tr class="divide_line">
-                                        <td>Front-haul status per BSS</td>
+                                        <td>每个 BSS 的前传状态</td>
                                         <td>
-                                            <input class="cbi-button cbi-button-apply" type="button" id="disp-fh-status-bss" value="Display Front-haul Status per BSS" onClick="dispFhStatusBss()" />
+                                            <input class="cbi-button cbi-button-apply" type="button" id="disp-fh-status-bss" value="显示每个 BSS 的前传状态" onClick="dispFhStatusBss()" />
                                         </td>
                                         <td></td>
                                     </tr>
                                     <tr>
-                                        <td>Back-haul Link Metrics at Controller</td>
+                                        <td>控制器端回传链路指标</td>
                                         <td>
-                                            <input class="cbi-button cbi-button-apply" type="button" id="disp-bh-link-metrics-ctrler" value="Display Back-haul Link Metrics at Controller" onClick="dispBhLinkMetricsCtrler()" />
+                                            <input class="cbi-button cbi-button-apply" type="button" id="disp-bh-link-metrics-ctrler" value="在控制器上显示回传链路指标" onClick="dispBhLinkMetricsCtrler()" />
                                         </td>
                                         <td></td>
                                     </tr>
@@ -881,43 +884,43 @@
                         <% if not appliedMapModeDiff and first_card_cfgs.MapMode == "1" then %>
                             <table class="cbi-section-table" id="map-cfg-status" style="display:none">
                                 <tr>
-                                    <td>STA Steering Progress</td>
+                                    <td>STA 引导进度</td>
                                     <td>
                                         <span id="sta-steering-progress"></span>
                                     </td>
                                     <td></td>
                                 </tr>
                                 <tr>
-                                    <td>Station Back-haul Interface</td>
+                                    <td>站点回传接口</td>
                                     <td>
                                         <ul id="sta-bh-inf-ul"></ul>
                                     </td>
                                     <td></td>
                                 </tr>
                                 <tr>
-                                    <td style="vertical-align:middle">AP Back-haul Interface List</td>
+                                    <td style="vertical-align:middle">AP 回传接口列表</td>
                                     <td>
                                         <ul id="ap-bh-inf-list-ul"></ul>
                                     </td>
                                     <td></td>
                                 </tr>
                                 <tr>
-                                    <td style="vertical-align:middle">AP Front-haul Interface List</td>
+                                    <td style="vertical-align:middle">AP 前传接口列表</td>
                                     <td>
                                         <ul id="ap-fh-inf-list-ul"></ul>
                                     </td>
                                     <td></td>
                                 </tr>
                                 <tr>
-                                    <td>AP Capabilities</td>
+                                    <td>AP 能力</td>
                                     <td colspan="2">
-                                        <input class="cbi-button cbi-button-apply" type="button" id="ap-db-btn" value="Display AP Capabilities" onClick="displayApCapabilities()" />
+                                        <input class="cbi-button cbi-button-apply" type="button" id="ap-db-btn" value="显示 AP 能力" onClick="displayApCapabilities()" />
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td>Client Capabilities</td>
+                                    <td>客户端能力</td>
                                     <td colspan="2">
-                                        <input class="cbi-button cbi-button-apply" type="button" id="client-db-btn" value="Display Client Capabilities" onClick="displayClientCapabilities()" />
+                                        <input class="cbi-button cbi-button-apply" type="button" id="client-db-btn" value="显示客户端能力" onClick="displayClientCapabilities()" />
                                     </td>
                                 </tr>
                             </table>
@@ -927,38 +930,38 @@
                             <div class = "service_prioritization" id = "service_prioritization" style="display:none">
                                 <table class="sp_table" id="map-cfg-priority">
                                     <tr>
-                                        MAP QoS(Service Prioritization) rule list
+                                        MAP QoS（服务优先级）规则列表
                                     </tr>
                                     <tr>
-                                        <th style="width:20px;">Index</th>
-                                        <th style="width:50px;">Name</th>
+                                        <th style="width:20px;">序号</th>
+                                        <th style="width:50px;">名称</th>
                                         <th style="width:70px;">SSID</th>
 
-                                        <th style="width:70px;">Client MAC</th>
-                                        <th style="width:20px;">Protocol</th>
-                                        <th style="width:50px;">Dest IP</th>
-                                        <th style="width:50px;">Src IP</th>
+                                        <th style="width:70px;">客户端 MAC</th>
+                                        <th style="width:20px;">协议</th>
+                                        <th style="width:50px;">目标 IP</th>
+                                        <th style="width:50px;">源 IP</th>
 
-                                        <th style="width:20px;">Dest Port</th>
-                                        <th style="width:20px;">Src Port</th>
-                                        <th style="width:20px;">Priority</th>
-                                        <th style="width:20px;">Operation</th>
+                                        <th style="width:20px;">目标端口</th>
+                                        <th style="width:20px;">源端口</th>
+                                        <th style="width:20px;">优先级</th>
+                                        <th style="width:20px;">操作</th>
                                     </tr>
                                     <tbody id="sp_tabletext">
 
                                     </tbody>
                                 </table>
                                 <div>
-                                    <input type="button" value="Add Rule" id="add-sp-rule" class="cbi-button cbi-button-apply"/>
-                                    <input type="button" value="Apply Rule" id="apply-sp-config" class="cbi-button cbi-button-apply"/>
+                                    <input type="button" value="添加规则" id="add-sp-rule" class="cbi-button cbi-button-apply"/>
+                                    <input type="button" value="应用规则" id="apply-sp-config" class="cbi-button cbi-button-apply"/>
                                 </div>
                                 <div id="sp-form-edit" class="sp-form">
                                     <div class="sp-form-title">
-                                        <span id='dialog_txt'>Add Service Prioritization Rule</span>
+                                        <span id='dialog_txt'>添加服务优先级规则</span>
                                         <div id="sp-form-exit">x</div>
                                     </div>
                                     <div class="sp-form-item">
-                                        <label class="lb" for="rule_index">index:</label>
+                                        <label class="lb" for="rule_index">序号：</label>
                                         <select name="index" id = "rule_index">
                                             <option value="1">1</option>
                                             <option value="2">2</option>
@@ -995,19 +998,19 @@
                                         </select><br /> <br />
                                     </div>
                                     <div class="sp-form-item">
-                                        <label class="lb" for="rule_name">name:</label>
-                                        <input type="text" name="name" id="rule_name" value="" placeholder="please input rule name"/><br /><br />
+                                        <label class="lb" for="rule_name">名称：</label>
+                                        <input type="text" name="name" id="rule_name" value="" placeholder="请输入规则名称"/><br /><br />
                                     </div>
                                     <div class="sp-form-item">
-                                        <label class="lb" for="ssid">SSID:</label>
+                                        <label class="lb" for="ssid">SSID：</label>
                                         <input type="text" name="ssid" id="ssid" value=""/><br /><br />
                                     </div>
                                     <div class="sp-form-item">
-                                        <label class="lb" for="client_mac">Client MAC:</label>
+                                        <label class="lb" for="client_mac">客户端 MAC：</label>
                                         <input type="text" name="client_mac" id="client_mac" value=""/><br /><br />
                                     </div>
                                     <div class="sp-form-item">
-                                        <label class="lb" for="protocol">Protocol:</label>
+                                        <label class="lb" for="protocol">协议：</label>
                                         <select name="protocol" id = "protocol">
                                             <option value="" selected="selected"></option>
                                             <option value="IGMP">IGMP</option>
@@ -1017,23 +1020,23 @@
                                         </select><br /> <br />
                                     </div>
                                     <div class="sp-form-item">
-                                        <label class="lb" for="dst_ip">Destination IP Address:</label>
+                                        <label class="lb" for="dst_ip">目标 IP 地址：</label>
                                         <input type="text" name="dst_ip" id="dst_ip" value=""/><br /><br />
                                     </div>
                                     <div class="sp-form-item">
-                                        <label class="lb" for="src_ip">Source IP Address:</label>
+                                        <label class="lb" for="src_ip">源 IP 地址：</label>
                                         <input type="text" name="src_ip" id="src_ip" value=""/><br /><br />
                                     </div>
                                     <div class="sp-form-item">
-                                        <label class="lb" for="dst_port">Destination Port:</label>
+                                        <label class="lb" for="dst_port">目标端口：</label>
                                         <input type="number" min="1" max="65535" name="dst_port" id="dst_port" value=""/><br /><br />
                                     </div>
                                     <div class="sp-form-item">
-                                        <label class="lb" for="sr_port">Source Port:</label>
+                                        <label class="lb" for="sr_port">源端口：</label>
                                         <input type="number" min="1" max="65535" name="srcc_port" id="src_port" value=""/><br /><br />
                                     </div>
                                     <div class="sp-form-item">
-                                        <label class="lb" for="priority">Priority:</label>
+                                        <label class="lb" for="priority">优先级：</label>
                                         <select name="priority" id = "priority">
                                             <option value="1">1</option>
                                             <option value="2">2</option>
@@ -1045,16 +1048,16 @@
                                         </select><br /> <br />
                                     </div>
                                   <div class="sp-form-submit">
-                                    <input type="button" value="OK" id="sp-btnAdd">
+                                    <input type="button" value="确定" id="sp-btnAdd">
                                   </div>
                                 </div>
                             </div>
                         <% end %> <!-- if cfg_1905d.map_ver ~= "R1" and cfg_1905d.map_ver ~= "R2" and not appliedMapModeDiff and first_card_cfgs.MapMode == "1" then -->
 
                         <div class="cbi-page-actions" id="multi_ap_form_action_btns">
-                            <input class="cbi-button cbi-button-apply" name="__apply" value="Save and Apply" type="submit" />
-                            <input class="cbi-button cbi-button-apply" value="Save" type="submit" />
-                            <input class="cbi-button cbi-button-reset" value="Reset" type="reset" />
+                            <input class="cbi-button cbi-button-apply" name="__apply" value="保存并应用" type="submit" />
+                            <input class="cbi-button cbi-button-apply" value="保存" type="submit" />
+                            <input class="cbi-button cbi-button-reset" value="重置" type="reset" />
                         </div>
                     </form>
                 </div>
@@ -1066,7 +1069,7 @@
                                 $("#sp-form-edit").show();
                                 $("#rule_index").attr("disabled","");
                                 $("#rule_index").removeAttr("disabled");
-                                $("#dialog_txt").text("Add Service Prioritization Rule");
+                                $("#dialog_txt").text("添加服务优先级规则");
                                 $("#priority").val("7");
                             });
                             $("#sp-form-exit").click(function () {
@@ -1078,24 +1081,24 @@
                                 var exp_mac = /^([a-fA-F0-9]{2}:){5}([a-fA-F0-9]{2})$/;
                                 var txtname = $("#rule_name").val();
                                 if (txtname == "") {
-                                    alert("rule_name should not be empty");
+                                    alert("规则名称不能为空");
                                     return;
                                 }
                                 if (txtname.length > 32) {
-                                    alert("rule_name length should not larger than 32");
+                                    alert("规则名称长度不能超过 32");
                                     return;
                                 }
                                 var index = $("#rule_index").val();
                                 var ssid = $("#ssid").val();
                                 if (ssid.length > 32) {
-                                    alert("ssid length should not larger than 32");
+                                    alert("SSID 长度不能超过 32");
                                     return;
                                 }
                                 var client_mac = $("#client_mac").val();
                                 if (client_mac != "") {
                                     reg = client_mac.match(exp_mac);
                                     if (reg == null) {
-                                        alert("client mac address is invalid");
+                                        alert("客户端 MAC 地址无效");
                                         return;
                                     }
                                 }
@@ -1107,7 +1110,7 @@
                                 if (dst_ip != "") {
                                     reg = dst_ip.match(exp_ip);
                                     if (reg == null) {
-                                        alert("destination ip address is invalid");
+                                        alert("目标 IP 地址无效");
                                         return;
                                     }
                                 }
@@ -1115,24 +1118,24 @@
                                 if (src_ip) {
                                     reg = src_ip.match(exp_ip);
                                     if (reg == null) {
-                                        alert("source ip address is invalid");
+                                        alert("源 IP 地址无效");
                                         return;
                                     }
                                 }
                                 var dst_port = $("#dst_port").val();
                                 if (dst_port > 65535) {
-                                    alert("destination port should not larger than 65535");
+                                    alert("目标端口不能超过 65535");
                                     return;
                                 }
                                 var src_port = $("#src_port").val();
                                 if (src_port > 65535) {
-                                    alert("source port should not larger than 65535");
+                                    alert("源端口不能超过 65535");
                                     return;
                                 }
                                 var priority = $("#priority").val();
                                 if (ssid == "" && client_mac == "" && protocol == "" && dst_ip =="" &&
                                     src_ip == "" && dst_port == "" && src_port == "") {
-                                    alert("All conditions are empty, please fill at lease one condition");
+                                    alert("所有条件均为空，请至少填写一个条件");
                                     return;
                                 }
                                 var str_rule = index + '.' + txtname + ':[]+[' + ssid + ']' + '+[' + client_mac + ']'
@@ -1144,13 +1147,13 @@
                             });
                             $("#apply-sp-config").click(function () {
                                 apply_sp_config();
-                                alert("All rules have been applied");
+                                alert("所有规则已应用");
                             });
                         });
                         function sp_init() {
                             var curDevRole = document.getElementById("current-dev-role").innerHTML;
 
-                            if (curDevRole != "Controller") {
+                            if (curDevRole != "控制器") {
                                 $("#add-sp-rule").hide();
                                 $("#apply-sp-config").hide();
                                 return;
@@ -1163,7 +1166,7 @@
                                 var text = $(this).parent().parent().children("td").eq(0).text();
                                 //alert(text);
                                 sp_rule_del(text);
-                                alert("Rule has been deleted");
+                                alert("规则已删除");
                             });
                             $("#sp_tabletext").on("click",".up",function(){
                                 //$(this).parent().parent().remove();
@@ -1182,7 +1185,7 @@
                                 //$(this).parent().parent().remove();
                                 var cur_idx = $(this).parent().parent().children("td").eq(0).text();
                                 $("#sp-form-edit").show();
-                                $("#dialog_txt").text("Modify Service Prioritization Rule");
+                                $("#dialog_txt").text("修改服务优先级规则");
                                 $("#rule_index").val(cur_idx);
                                 $("#rule_index").attr("disabled","disabled");
                                 $("#rule_name").val($(this).parent().parent().children("td").eq(1).text());
@@ -1279,8 +1282,8 @@
 
                                             str += "<td>" + element + "</td>";
                                         }
-                                        if(curDevRole == "Controller")
-                                            str += "<td><a href=\"#\" class=\"del\"><u>del</u> </a><a href=\"#\" class=\"up\"><u>up</u></a> <a href=\"#\" class=\"down\"><u>down</u></a> <a href=\"#\" class=\"modify\"><u>modify</u></a></td></tr>";
+                                        if(curDevRole == "控制器")
+                                            str += "<td><a href=\"#\" class=\"del\"><u>删除</u> </a><a href=\"#\" class=\"up\"><u>上移</u></a> <a href=\"#\" class=\"down\"><u>下移</u></a> <a href=\"#\" class=\"modify\"><u>修改</u></a></td></tr>";
                                         else
                                             str += "</tr>";
                                         console.log(str);
@@ -1359,12 +1362,12 @@
                                     document.getElementById("change-dev-role").value = "changed";
                                     break;
                                 case "1":
-                                    if (document.getElementById("current-dev-role").innerHTML == "Agent") {
+                                    if (document.getElementById("current-dev-role").innerHTML == "Agent（代理）") {
                                         document.getElementById("change-dev-role").value = "changed";
                                     }
                                     break;
                                 case "2":
-                                    if (document.getElementById("current-dev-role").innerHTML == "Controller") {
+                                    if (document.getElementById("current-dev-role").innerHTML == "控制器") {
                                         document.getElementById("change-dev-role").value = "changed";
                                     }
                                     break;
@@ -1387,7 +1390,7 @@
                         <% if not appliedMapModeDiff and first_card_cfgs.MapMode == "1" then %>
 
                             var curDevRole = document.getElementById("current-dev-role").innerHTML;
-                            if(curDevRole == "Controller"){
+                            if(curDevRole == "控制器"){
                                 if(!validateControllerSettings()){
                                     return false;
                                 }
@@ -1491,7 +1494,7 @@
                                 !/^(0|-[1-9]|-[1-9][0-9])$/.test(apSteerRssiTh) ||
                                 parseInt(apSteerRssiTh) > 0 ||
                                 parseInt(apSteerRssiTh) < -90){
-                                alert("RSSI Threshold is incorrect!\nPlease enter an integer number between 0 to -90 inclusive.");
+                                alert("RSSI 阈值不正确！\n请输入 0 到 -90 之间的整数。");
                                 document.getElementById("APSteerRssiTh").focus();
                                 document.getElementById("APSteerRssiTh").select();
                                 return false;
@@ -1512,7 +1515,7 @@
                                 !/^(0|[1-9]|[1-9][0-9]|100)$/.test(channelUtilTh2G) ||
                                 parseInt(channelUtilTh2G) < 0 ||
                                 parseInt(channelUtilTh2G) > 100){
-                                alert("2G Channel Utilization Threshold is incorrect!\nPlease enter an integer number between 0 to 100 inclusive.");
+                                alert("2G 信道利用率阈值不正确！\n请输入 0 到 100 之间的整数。");
                                 document.getElementById("CUOverloadTh_2G").focus();
                                 document.getElementById("CUOverloadTh_2G").select();
                                 return false;
@@ -1522,7 +1525,7 @@
                                 !/^(0|[1-9]|[1-9][0-9]|100)$/.test(channelUtilTh5GL) ||
                                 parseInt(channelUtilTh5GL) < 0 ||
                                 parseInt(channelUtilTh5GL) > 100){
-                                alert("5GL Channel Utilization Threshold is incorrect!\nPlease enter an integer number between 0 to 100 inclusive.");
+                                alert("5GL 信道利用率阈值不正确！\n请输入 0 到 100 之间的整数。");
                                 document.getElementById("CUOverloadTh_5G_L").focus();
                                 document.getElementById("CUOverloadTh_5G_L").select();
                                 return false;
@@ -1532,7 +1535,7 @@
                                 !/^(0|[1-9]|[1-9][0-9]|100)$/.test(channelUtilTh5GH) ||
                                 parseInt(channelUtilTh5GH) < 0 ||
                                 parseInt(channelUtilTh5GH) > 100){
-                                alert("5GH Channel Utilization Threshold is incorrect!\nPlease enter an integer number between 0 to 100 inclusive.");
+                                alert("5GH 信道利用率阈值不正确！\n请输入 0 到 100 之间的整数。");
                                 document.getElementById("CUOverloadTh_5G_H").focus();
                                 document.getElementById("CUOverloadTh_5G_H").select();
                                 return false;
@@ -1543,7 +1546,7 @@
                                     !/^(0|[1-9]|[1-9][0-9]|100)$/.test(channelUtilTh6G) ||
                                     parseInt(channelUtilTh6G) < 0 ||
                                     parseInt(channelUtilTh6G) > 100){
-                                    alert("6G Channel Utilization Threshold is incorrect!\nPlease enter an integer number between 0 to 100 inclusive.");
+                                    alert("6G 信道利用率阈值不正确！\n请输入 0 到 100 之间的整数。");
                                     document.getElementById("CUOverloadTh_6G").focus();
                                     document.getElementById("CUOverloadTh_6G").select();
                                     return false;
@@ -1593,7 +1596,7 @@
                                                     document.getElementById("retrive-dpp-uri").style.display = "";
                                                 <% end %>
                                                 document.getElementById("map-cfg-adv-controller-settings").style.display = "none";
-                                                document.getElementById("current-dev-role").innerHTML = "Not Configured";
+                                                document.getElementById("current-dev-role").innerHTML = "未配置";
                                                 clearTimeout(get_device_role_timer_id);
                                                 get_device_role_timer_id = null;
                                                 if(document.getElementById("__activeTab").value == "basic"){
@@ -1611,7 +1614,7 @@
                                                     document.getElementById("add-dpp-uri").style.display = "";
                                                     document.getElementById("display-bootstrapping-uri").style.display = "";
                                                 <% end %>
-                                                document.getElementById("current-dev-role").innerHTML = "Controller";
+                                                document.getElementById("current-dev-role").innerHTML = "控制器";
                                             break;
                                             case 2: // Agent
                                                 document.getElementById("current-dev-role-during-not-configured-msg").style.display = "none";
@@ -1625,7 +1628,7 @@
                                                     document.getElementById("generate-dpp-uri").style.display = "";
                                                     document.getElementById("retrive-dpp-uri").style.display = "";
                                                 <% end %>
-                                                document.getElementById("current-dev-role").innerHTML = "Agent";
+                                                document.getElementById("current-dev-role").innerHTML = "Agent（代理）";
                                                 if (document.getElementById("DeviceRole").value == "1"){
                                                     document.getElementById("map-cfg-back-haul-connection-status-settings").style.display = "";
                                                     document.getElementById("map-cfg-basic-wireless-bh-preference").style.display = "";
@@ -1666,14 +1669,14 @@
                                     try{
                                         var r = JSON.parse(x.response);
                                         if (r['status'] == "SUCCESS") {
-                                            alert("Channel Planning setting has been applied successfully.");
+                                            alert("信道规划设置已成功应用。");
                                         }
                                         else{
-                                            alert("Failed to apply Channel Planning setting!\nError: ",r['status']);
+                                            alert("应用信道规划设置失败！\n错误： ",r['status']);
                                         }
                                     }
                                     catch(e){
-                                        alert("Failed to apply Channel Planning setting!\nError: Incorrect Response.");
+                                        alert("应用信道规划设置失败！\n错误：响应不正确。");
                                     }
                                 }
                             );
@@ -1687,13 +1690,13 @@
                                 var band = document.getElementById("ch-user-band").value;
                             <% end %>
                             if(channel == ""){
-                                alert("Please Choose channel before apply user preferred channel");
+                                alert("应用用户首选信道前请先选择信道");
                                 document.getElementById("get-preferred-channel").focus();
                                 return false;
                             }
                             <% if is_7800 then %>
                             if(band == 0){
-                                alert("Please Choose Band before apply user preferred channel");
+                                alert("应用用户首选信道前请先选择频段");
                                 document.getElementById("ch-user-band").focus();
                                 return false;
                             }
@@ -1706,14 +1709,14 @@
                                     try{
                                         var r = JSON.parse(x.response);
                                         if (r['status'] == "SUCCESS") {
-                                            alert("User Preferred Channel setting has been applied successfully.");
+                                            alert("用户首选信道设置已成功应用。");
                                         }
                                         else{
-                                            alert("Failed to apply User Preferred Channel setting!\nError: ",r['status']);
+                                            alert("应用用户首选信道设置失败！\n错误： ",r['status']);
                                         }
                                     }
                                     catch(e){
-                                        alert("Failed to apply User Preferred Channel setting!\nError: Incorrect Response.");
+                                        alert("应用用户首选信道设置失败！\n错误：响应不正确。");
                                     }
                                 }
                             );
@@ -1725,7 +1728,7 @@
                             var channelPlanningBtn = document.getElementById("display-channel-setting-r2-btn");
                             var channelPlanningScoreBtn = document.getElementById("display-channel-planning-score-btn");
                             if(band == ""){
-                                alert("Please Choose Band before trigger Channel Planning R2");
+                                alert("触发信道规划 R2 前请先选择频段");
                                 document.getElementById("ch-band").focus();
                                 return false;
                             }
@@ -1738,19 +1741,19 @@
                                         if (r['status'] == "SUCCESS") {
                                             channelPlanningBtn.setAttribute('disabled', true);
                                             channelPlanningScoreBtn.setAttribute('disabled', true);
-                                            alert("Channel Planning R2 has been triggered successfully.");
+                                            alert("信道规划 R2 已成功触发。");
                                             window.setTimeout(function() {channelPlanningBtn.removeAttribute('disabled');}, 15000);
                                             window.setTimeout(function() {channelPlanningScoreBtn.removeAttribute('disabled');}, 15000);
                                         }
                                         else if (r['status'] == "Try again!") {
-                                            alert("Channel Planning R2 is not in ideal state. Please try again later.");
+                                            alert("信道规划 R2 状态不理想，请稍后再试。");
                                         }
                                         else{
-                                            alert("Failed to apply Channel Planning R2!\nError: ",r['status']);
+                                            alert("应用信道规划 R2 失败！\n错误： ",r['status']);
                                         }
                                     }
                                     catch(e){
-                                        alert("Failed to apply Channel Planning R2!\nError: Incorrect Response.");
+                                        alert("应用信道规划 R2 失败！\n错误：响应不正确。");
                                     }
                                 }
                             );
@@ -1765,13 +1768,13 @@
                             <% end %>
                             var channelScanBtn = document.getElementById("display_channel_scan_btn");
                             if(deviceAlMac == ""){
-                                alert("Please Choose Device before trigger Channel Scan");
+                                alert("触发信道扫描前请先选择设备");
                                 document.getElementById("get-devices").focus();
                                 return false;
                             }
                             <% if is_7800 then %>
                             if(band == 0){
-                                alert("Please Choose Band before trigger Channel Scan");
+                                alert("触发信道扫描前请先选择频段");
                                 document.getElementById("ch-sta-band").focus();
                                 return false;
                             }
@@ -1785,19 +1788,19 @@
                                         var r = JSON.parse(x.response);
                                         if (r['status'] == "SUCCESS") {
                                             channelScanBtn.setAttribute('disabled', true);
-                                            alert("Channel Scan has been triggered successfully.");
+                                            alert("信道扫描已成功触发。");
                                             window.setTimeout(function() {channelScanBtn.removeAttribute('disabled');}, 15000);
                                         }
                                         else if (r['status'] == "Try again!") {
-                                            alert("Channel Scan is not in ideal state. Please try again later.");
+                                            alert("信道扫描状态不理想，请稍后再试。");
                                         }
                                         else{
-                                            alert("Failed to apply Channel Scan setting!\nError: ",r['status']);
+                                            alert("应用信道扫描设置失败！\n错误： ",r['status']);
                                             channelScanBtn.removeAttribute('disabled');
                                         }
                                     }
                                     catch(e){
-                                        alert("Failed to apply Channel Scan setting!\nError: Incorrect Response.");
+                                        alert("应用信道扫描设置失败！\n错误：响应不正确。");
                                     }
                                 }
                             );
@@ -1824,7 +1827,7 @@
                             var agent_almac_inp = document.getElementById("mandate-steering-agent-almac");
                             var mac_reg_exp = /[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}/;
                             if (!mac_reg_exp.test(agent_almac_inp.value)) {
-                                alert("Please fill ALMAC Address of MAP in Mandate Steering Settings in correct format! (XX:XX:XX:XX:XX:XX)");
+                                alert("请按正确格式填写强制引导设置中 MAP 的 AL-MAC 地址！(XX:XX:XX:XX:XX:XX)");
                                 agent_almac_inp.focus();
                                 agent_almac_inp.select();
                                 return;
@@ -1836,14 +1839,14 @@
                                     try{
                                         var r = JSON.parse(x.response);
                                         if (r['status'] == "SUCCESS") {
-                                            alert("Channel Force switching setting has been applied successfully.");
+                                            alert("信道强制切换设置已成功应用。");
                                         }
                                         else{
-                                            alert("Failed to apply Channel Force switching setting!\nError: ",r['status']);
+                                            alert("应用信道强制切换设置失败！\n错误： ",r['status']);
                                         }
                                     }
                                     catch(e){
-                                        alert("Failed to apply Channel Force switching setting!\nError: Incorrect Response.");
+                                        alert("应用信道强制切换设置失败！\n错误：响应不正确。");
                                     }
                                 }
                             );
@@ -1868,14 +1871,14 @@
                                     try{
                                         var r = JSON.parse(x.response);
                                         if (r['status'] == "SUCCESS") {
-                                            alert("Channel Utilization Threshold has been applied successfully.");
+                                            alert("信道利用率阈值已成功应用。");
                                         }
                                         else{
-                                            alert("Failed to apply Channel Utilization Threshold!\nError: ",r['status']);
+                                            alert("应用信道利用率阈值失败！\n错误： ",r['status']);
                                         }
                                     }
                                     catch(e){
-                                        alert("Failed to apply Channel Utilization Threshold!\nError: Incorrect Response.");
+                                        alert("应用信道利用率阈值失败！\n错误：响应不正确。");
                                     }
                                 }
                             );
@@ -1894,14 +1897,14 @@
                                     try{
                                         var r = JSON.parse(x.response);
                                         if (r['status'] == "SUCCESS") {
-                                            alert("Wi-Fi back-haul priority has been applied successfully.");
+                                            alert("Wi-Fi 回传优先级已成功应用。");
                                         }
                                         else{
-                                            alert("Failed to apply Wi-Fi back-haul priority!\nError: ", r['status']);
+                                            alert("应用 Wi-Fi 回传优先级失败！\n错误： ", r['status']);
                                         }
                                     }
                                     catch(e){
-                                        alert("Failed to apply Wi-Fi back-haul priority!\nError: Incorrect Response.");
+                                        alert("应用 Wi-Fi 回传优先级失败！\n错误：响应不正确。");
                                     }
                                 }
                             );
@@ -1921,14 +1924,14 @@
                                     try{
                                         var r = JSON.parse(x.response);
                                         if (r['status'] == "SUCCESS") {
-                                            alert("Wi-Fi back-haul priority has been applied successfully.");
+                                            alert("Wi-Fi 回传优先级已成功应用。");
                                         }
                                         else{
-                                            alert("Failed to apply Wi-Fi back-haul priority!\nError: ", r['status']);
+                                            alert("应用 Wi-Fi 回传优先级失败！\n错误： ", r['status']);
                                         }
                                     }
                                     catch(e){
-                                        alert("Failed to apply Wi-Fi back-haul priority!\nError: Incorrect Response.");
+                                        alert("应用 Wi-Fi 回传优先级失败！\n错误：响应不正确。");
                                     }
                                 }
                             );
@@ -1947,14 +1950,14 @@
                                     try{
                                         var r = JSON.parse(x.response);
                                         if (r['status'] == "SUCCESS") {
-                                            alert("AP Steer RSSI Threshold has been applied successfully.");
+                                            alert("AP 引导 RSSI 阈值已成功应用。");
                                         }
                                         else{
-                                            alert("Failed to apply AP Steer RSSI Threshold!\nError: ",r['status']);
+                                            alert("应用 AP 引导 RSSI 阈值失败！\n错误： ",r['status']);
                                         }
                                     }
                                     catch(e){
-                                        alert("Failed to apply AP Steer RSSI Threshold!\nError: Incorrect Response.");
+                                        alert("应用 AP 引导 RSSI 阈值失败！\n错误：响应不正确。");
                                     }
                                 }
                             );
@@ -1963,7 +1966,7 @@
                         function getAlMac()
                         {
                             var devRole = document.getElementById("current-dev-role").innerHTML;
-                            if(devRole == "Controller"){
+                            if(devRole == "控制器"){
                                 devRole = 1;
                             }
                             else{
@@ -2001,14 +2004,14 @@
                             var sta_mac_inp = document.getElementById("mandate-steering-agent-sta-mac");
                             var mac_reg_exp = /[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}/;
                             if (!mac_reg_exp.test(sta_mac_inp.value)) {
-                                alert("Please fill MAC Address of STA in Mandate Steering Settings in correct format! (XX:XX:XX:XX:XX:XX)");
+                                alert("请按正确格式填写强制引导设置中的 STA 的 MAC 地址！(XX:XX:XX:XX:XX:XX)");
                                 sta_mac_inp.focus();
                                 sta_mac_inp.select();
                                 return;
                             }
                             var target_bssid_inp = document.getElementById("mandate-steering-agent-target-bssid");
                             if (!mac_reg_exp.test(target_bssid_inp.value)) {
-                                alert("Please fill Target BSSID of Mandate Steering Settings in correct format! (XX:XX:XX:XX:XX:XX)");
+                                alert("请按正确格式填写强制引导设置中的目标 BSSID！(XX:XX:XX:XX:XX:XX)");
                                 target_bssid_inp.focus();
                                 target_bssid_inp.select();
                                 return;
@@ -2020,14 +2023,14 @@
                                     try{
                                         var r = JSON.parse(x.response);
                                         if(r.status == "SUCCESS"){
-                                            alert("Mandate steering on agent has been triggered!");
+                                            alert("已在 Agent 上触发强制引导！");
                                         }
                                         else{
-                                            alert("Failed to trigger mandate steering on agent!");
+                                            alert("在 Agent 上触发强制引导失败！");
                                         }
                                     }
                                     catch(e){
-                                        alert("Incorrect response!\nFailed to trigger mandate steering on agent!");
+                                        alert("响应不正确！\n在 Agent 上触发强制引导失败！");
                                         console.log("Incorrect response received for trigger mandate steering on agent request!");
                                     }
                                 }
@@ -2039,14 +2042,14 @@
                             var back_haul_mac_inp = document.getElementById("back-haul-steering-mac");
                             var mac_reg_exp = /[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}/;
                             if (!mac_reg_exp.test(back_haul_mac_inp.value)) {
-                                alert("Please fill MAC Address of Back-haul Steering Settings in correct format! (XX:XX:XX:XX:XX:XX)");
+                                alert("请按正确格式填写回传引导设置中的 MAC 地址！(XX:XX:XX:XX:XX:XX)");
                                 back_haul_mac_inp.focus();
                                 back_haul_mac_inp.select();
                                 return;
                             }
                             var back_haul_target_bssid_inp = document.getElementById("back-haul-steering-target-bssid");
                             if (!mac_reg_exp.test(back_haul_target_bssid_inp.value)) {
-                                alert("Please fill Target BSSID of Back-haul Steering Settings in correct format! (XX:XX:XX:XX:XX:XX)");
+                                alert("请按正确格式填写回传引导设置中的目标 BSSID！(XX:XX:XX:XX:XX:XX)");
                                 back_haul_target_bssid_inp.focus();
                                 back_haul_target_bssid_inp.select();
                                 return;
@@ -2058,14 +2061,14 @@
                                     try{
                                         var r = JSON.parse(x.response);
                                         if(r.status == "SUCCESS"){
-                                            alert("Back-haul steering has been triggered!");
+                                            alert("已触发回传引导！");
                                         }
                                         else{
-                                            alert("Failed to trigger back-haul steering!");
+                                            alert("触发回传引导失败！");
                                         }
                                     }
                                     catch(e){
-                                        alert("Incorrect response!\nFailed to trigger back-haul steering!");
+                                        alert("响应不正确！\n触发回传引导失败！");
                                         console.log("Incorrect response received for trigger back-haul steering request!");
                                     }
                                 }
@@ -2077,7 +2080,7 @@
                             var fh_mac_inp = document.getElementById("trigger-wps-fh-agent-al-mac");
                             var mac_reg_exp = /[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}:[A-Fa-f0-9]{2}/;
                             if (!mac_reg_exp.test(fh_mac_inp.value)) {
-                                alert("Please fill AL-MAC of an Agent in correct format! (XX:XX:XX:XX:XX:XX)");
+                                alert("请按正确格式填写 Agent 的 AL-MAC！(XX:XX:XX:XX:XX:XX)");
                                 fh_mac_inp.focus();
                                 fh_mac_inp.select();
                                 return;
@@ -2089,14 +2092,14 @@
                                     try{
                                         var r = JSON.parse(x.response);
                                         if(r.status == "SUCCESS"){
-                                            alert("WPS at front-haul BSS of an Agent with AL-MAC "+ fh_mac_inp.value +" has been triggered!");
+                                            alert("已在 AL-MAC 为 "+ fh_mac_inp.value +" 的 Agent 的前传 BSS 上触发 WPS！");
                                         }
                                         else{
-                                            alert("Failed to trigger WPS at front-haul BSS of an Agent with AL-MAC "+ fh_mac_inp.value +" !");
+                                            alert("在 AL-MAC 为 "+ fh_mac_inp.value +" 的 Agent 的前传 BSS 上触发 WPS 失败！");
                                         }
                                     }
                                     catch(e){
-                                        alert("Incorrect response received!\nFailed to trigger WPS at front-haul BSS of an Agent with AL-MAC "+ fh_mac_inp.value +" !\n"+ e.name +"\n"+ e.message);
+                                        alert("收到不正确的响应！\n在 AL-MAC 为 "+ fh_mac_inp.value +" 的 Agent 的前传 BSS 上触发 WPS 失败！\n"+ e.name +"\n"+ e.message);
                                         console.log("Failed to trigger WPS at front-haul BSS of an Agent with AL-MAC ",fh_mac_inp.value,e.name,e.message);
                                     }
                                 }
@@ -2121,7 +2124,7 @@
                             (new XHR()).post('<%=luci.dispatcher.build_url("admin", "network", "multi_ap", "submit_dpp_uri")%>', {"uri": uri},
                                 function(x)
                                 {
-                                    alert("add ok");
+                                    alert("添加成功");
                                 }
                             );
                         }
@@ -2141,9 +2144,9 @@
 
                         function displayRuntimeTopology()
                         {
-                            if(document.getElementById("current-dev-role").innerHTML != "Controller" &&
-                               document.getElementById("current-dev-role").innerHTML != "Agent"){
-                                alert("Device Role is not configured yet!\nPlease configure the Device Role.");
+                            if(document.getElementById("current-dev-role").innerHTML != "控制器" &&
+                               document.getElementById("current-dev-role").innerHTML != "Agent（代理）"){
+                                alert("设备角色尚未配置！\n请配置设备角色。");
                                 return;
                             }
                             location.href = '<%=luci.dispatcher.build_url("admin", "network", "multi_ap", "display_runtime_topology")%>';
@@ -2195,14 +2198,14 @@
                                     try{
                                         var r = JSON.parse(x.response);
                                         if(r.status == "SUCCESS"){
-                                            alert("EasyMesh on-boarding with medium of back-haul interface as Wi-Fi has been triggered!");
+                                            alert("已通过 Wi-Fi 作为回传接口触发 EasyMesh 入网！");
                                         }
                                         else{
-                                            alert("Failed to trigger EasyMesh on-boarding with medium of back-haul interface as Wi-Fi!\nERROR: " + r.status);
+                                            alert("通过 Wi-Fi 作为回传接口触发 EasyMesh 入网失败！\n错误： " + r.status);
                                         }
                                     }
                                     catch(e){
-                                        alert("Incorrect response!\nFailed to trigger EasyMesh on-boarding with medium of back-haul interface as Wi-Fi!");
+                                        alert("响应不正确！\n通过 Wi-Fi 作为回传接口触发 EasyMesh 入网失败！");
                                         console.log("Incorrect response!\nFailed to trigger EasyMesh on-boarding with medium of back-haul interface as Wi-Fi!");
                                     }
                                 }
@@ -2218,14 +2221,14 @@
                                     try{
                                         var rsp = JSON.parse(x.response);
                                         if(rsp.status == "SUCCESS"){
-                                            alert("Up-link AP selection has been triggered!");
+                                            alert("已触发上行 AP 选择！");
                                         }
                                         else{
-                                            alert("Failed to trigger Up-link AP selection!\nStatus: ",rsp.status);
+                                            alert("触发上行 AP 选择失败！\n状态： ",rsp.status);
                                         }
                                     }
                                     catch(e){
-                                        alert("Incorrect response!\nFailed to trigger Up-link AP selection!");
+                                        alert("响应不正确！\n触发上行 AP 选择失败！");
                                         console.log("Incorrect response!\nFailed to trigger Up-link AP selection!");
                                     }
                                 }
@@ -2267,14 +2270,14 @@
 
                             if(!obj_1905.hasOwnProperty('BH Info')){
                                 console.log("Topology does not have BH Info Property!",obj_1905);
-                                bhConStatus.innerHTML = "Disconnected";
+                                bhConStatus.innerHTML = "已断开";
                                 return;
                             }
                             console.log("Topology BH Info:  ! ", obj_1905['BH Info']);
                             if(obj_1905['BH Info'].length == 0)
                             {
                                 console.log("Topology does not have Backhaul Medium Type Property! ", obj_1905['BH Info'].length);
-                                bhConStatus.innerHTML = "Disconnected";
+                                bhConStatus.innerHTML = "已断开";
                                 return;
                             }
                             for(var idx_1905=0; idx_1905 < obj_1905['BH Info'].length; idx_1905++){
@@ -2282,7 +2285,7 @@
                                 if ( bhInfo['neighbor almac addr'].toUpperCase() == alMac.toUpperCase()){
                                     console.log("update_displayed_bh_connect_status ['Backhaul Medium Type']:  ", bhInfo['Backhaul Medium Type']);
                                     if ( bhInfo['Backhaul Medium Type'] == "Ethernet"){
-                                        bhConStatus.innerHTML = "Ethernet (If you want to use Wi-Fi connection, please plug out the ethernet cable)";
+                                        bhConStatus.innerHTML = "以太网（如需使用 Wi-Fi 连接，请拔掉网线）";
                                     }
                                     else{
                                         bhArr.push(bhInfo['Backhaul Medium Type']);
@@ -2299,7 +2302,7 @@
                             var bhConStatus = document.getElementById("back-haul-connection-status");
                             if(!(topoInfoArr instanceof Array)){
                                 console.log("Incorrect TopologyInfo: Value of topology information is not an Array!");
-                                bhConStatus.innerHTML = "Disconnected";
+                                bhConStatus.innerHTML = "已断开";
                                 return;
                             }
                             for(var idx_1905=0; idx_1905 < topoInfoArr.length; idx_1905++){
@@ -2309,7 +2312,7 @@
                                     return;
                                 }
                             }
-                            bhConStatus.innerHTML = "Disconnected";
+                            bhConStatus.innerHTML = "已断开";
                             console.log(alMac," AL-MAC NOT FOUND in Topology! Topology: ",jsTopoInfo);
                         }
 
@@ -2337,12 +2340,12 @@
                                         }
                                         else{
                                             console.log("Incorrect AL-MAC received!",r['status'],r['al_mac']);
-                                            bhConStatus.innerHTML = "Disconnected";
+                                            bhConStatus.innerHTML = "已断开";
                                         }
                                     }
                                     catch(e){
                                         console.log("Incorrect response received for get AL-MAC request!",e.name,e.message);
-                                        bhConStatus.innerHTML = "Disconnected";
+                                        bhConStatus.innerHTML = "已断开";
                                     }
                                 }
                             );
@@ -2351,7 +2354,7 @@
                         function prep_device_dropdown(deviceList){
                             var getDevices = document.getElementById('get-devices');
                             getDevices.innerHTML = "";
-                            getDevices.innerHTML = "<option value=''>Choose Device</option>";
+                            getDevices.innerHTML = "<option value=''>选择设备</option>";
                             for (var i in deviceList){
                                 var opt = document.createElement('option');
 
@@ -2372,7 +2375,7 @@
                            var deviceList = [];
                            var topoInfoArr = jsTopoInfo['topology information'];
                            for(var i=0; i < topoInfoArr.length; i++){
-                               deviceList.push({"alMac" : topoInfoArr[i]["AL MAC"], "deviceRole" : topoInfoArr[i]["Device role"] == "01" ? "Controller" : "Agent"});
+                               deviceList.push({"alMac" : topoInfoArr[i]["AL MAC"], "deviceRole" : topoInfoArr[i]["Device role"] == "01" ? "控制器" : "Agent（代理）"});
                            }
                            prep_device_dropdown(deviceList);
                        }
@@ -2396,18 +2399,18 @@
                                             }
                                             else{
                                                 console.log("get_bh_connection_status() Failed to get Topology Info!\nStatus: ",r.status);
-                                                bhConStatus.innerHTML = "Disconnected";
+                                                bhConStatus.innerHTML = "已断开";
                                             }
                                         }
                                         catch(e){
                                             console.log("get_bh_connection_status() Incorrect response! Failed to get Topology Info!",e.name,e.message);
-                                            bhConStatus.innerHTML = "Disconnected";
+                                            bhConStatus.innerHTML = "已断开";
                                         }
                                     }
                                 );
                             }
                             else{
-                                bhConStatus.innerHTML = "Disconnected";
+                                bhConStatus.innerHTML = "已断开";
                                 console.log("get_bh_connection_status not agent ");
                             }
                         }
@@ -2417,7 +2420,7 @@
                             var devRole = document.getElementById("current-dev-role").innerHTML;
                             var staBhInfUl = document.getElementById("sta-bh-inf-ul");
                             staBhInfUl.innerHTML = "";
-                            if(devRole == "Agent"){
+                            if(devRole == "Agent（代理）"){
                                 XHR.get('<%=luci.dispatcher.build_url("admin", "network", "multi_ap", "get_sta_bh_interface")%>', null,
                                     function(x)
                                     {
@@ -2550,10 +2553,10 @@
                             return;
                         }
                         if(r.status == "ON_PROGRESS"){
-                            var u = confirm("Device is applying the saved settings now!\n" +
-                                "It is recommended to wait until all the saved settings are applied.\n" +
-                                "Please click on 'OK' button to wait for the device.\n" +
-                                "or click on 'Cancel' button to configure the settings available in current web-page.");
+                            var u = confirm("设备正在应用已保存的设置！\n" +
+                                "建议等待所有已保存的设置应用完成。\n" +
+                                "请点击“确定”按钮等待设备。\n" +
+                                "或点击“取消”按钮以配置当前网页可用的设置。");
                             if (u == true) {
                                 location = '<%=luci.dispatcher.build_url("admin", "network", "wifi", "loading")%>' + window.location.pathname;
                             }
@@ -2574,19 +2577,19 @@
                     function getDeviceMode()
                     {
                         <% if eth_mode == "0" and map_cfgs.DeviceRole == "1" then %>
-                            document.getElementById("current-dev-mode").innerHTML = "Router";
+                            document.getElementById("current-dev-mode").innerHTML = "路由器";
                         <% end %>
 
                         <% if eth_mode == "0" and map_cfgs.DeviceRole == "2" then %>
-                            document.getElementById("current-dev-mode").innerHTML = "Bridge";
+                            document.getElementById("current-dev-mode").innerHTML = "桥接";
                         <% end %>
 
                         <% if eth_mode == "1" then %>
-                            document.getElementById("current-dev-mode").innerHTML = "Router";
+                            document.getElementById("current-dev-mode").innerHTML = "路由器";
                         <% end %>
 
                         <% if eth_mode == "2" then %>
-                            document.getElementById("current-dev-mode").innerHTML = "Bridge";
+                            document.getElementById("current-dev-mode").innerHTML = "桥接";
                         <% end %>
                     }
                     function compare(a,b){
