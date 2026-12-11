@@ -1,0 +1,27 @@
+/*
+ * MTK WiFi LuCI 界面间距优化
+ * 缓解配置页/概览页排版过密、按钮拥挤的问题
+ */
+
+/* 区块之间留白 */
+.cbi-section {
+	margin-bottom: 1.5em;
+}
+
+/* 表格单元格垂直方向留白（保留水平内边距与左侧缩进） */
+table.cbi-section-table td,
+table.cbi-section-table th {
+	padding-top: 8px !important;
+	padding-bottom: 8px !important;
+	line-height: 1.7;
+}
+
+/* 同一行内的按钮之间留出间隔 */
+table.cbi-section-table .cbi-button {
+	margin: 3px 6px 3px 0;
+}
+
+/* 标签页与下方内容之间留白 */
+.cbi-tabmenu {
+	margin-bottom: 14px;
+}
