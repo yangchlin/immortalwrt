@@ -50,7 +50,7 @@ end
         <% main_ifname = l1dat and l1dat[dridx][dev.devname].main_ifname or dbdc_prefix[mainidx][subidx].."0" %>
         <% if mtkwifi.exists("/sys/class/net/"..main_ifname) then %>
             <fieldset class="cbi-section">
-                <table class="cbi-section-table" style="margin:10px; empty-cells:hide">
+                <table class="cbi-section-table" style="margin:10px auto; width:calc(100% - 20px); empty-cells:hide">
                     <!-- physical device -->
                     <tbody>
                         <% if chipname ~= string.split(dev.devname,".")[1].."."..(dev.mainidx) then %>
@@ -67,7 +67,7 @@ end
                                     <br>
                                     <span> 驱动版本：<%=dev.version%></span>
                                 </td>
-                                <td style="width:310px;text-align:left">
+                                <td style="width:310px;text-align:right">
                                     <div id="ActionBtns_<%=string.split(dev.devname,".")[1]%>">
                                         <input class="cbi-button cbi-button-edit" style="width:100px" title="配置无线设备" value="配置" type="button" onclick="visit_url('<%=string.split(dev.devname,".")[1]%>','<%=luci.dispatcher.build_url("admin", "network", "wifi", "chip_cfg_view", dev.devname)%>')">
                                     </div>

@@ -1116,17 +1116,7 @@ function hi(to, WPS_state, devname, vifname)
                     </td>
                 </tr>
             </table>
-            <pre>
-# 1. 每行一个 MAC 地址。
-# 2. 空行将被忽略。
-# 3. 以 "#" 开头的行将被忽略。
-# 4. 无效的 MAC 地址将被忽略。
-
-11:22:33:44:55:66
-AA:BB:CC:DD:EE:FF
-11:22:33:aa:bb:cc
-            </pre>
-            <textarea name="__maclist" id="__maclist" style="width:98%; height: 200px;"><%
+            <textarea name="__maclist" id="__maclist" style="width:98%; height: 200px;" placeholder="# 1. 每行一个 MAC 地址。&#10;# 2. 空行将被忽略。&#10;# 3. 以 # 开头的行将被忽略。&#10;# 4. 无效的 MAC 地址将被忽略。&#10;&#10;11:22:33:44:55:66&#10;AA:BB:CC:DD:EE:FF&#10;11:22:33:aa:bb:cc"><%
             local list = cfgs["AccessControlList"..(vifidx-1)] or ""
             write(table.concat(list:split(";"), "\n"))
             %></textarea>
@@ -1146,17 +1136,7 @@ AA:BB:CC:DD:EE:FF
                     </td>
                 </tr>
             </table>
-            <pre>
-# 1. 每行一个 MAC 地址。
-# 2. 空行将被忽略。
-# 3. 以 "#" 开头的行将被忽略。
-# 4. 无效的 MAC 地址将被忽略。
-
-11:22:33:44:55:66
-AA:BB:CC:DD:EE:FF
-11:22:33:aa:bb:cc
-            </pre>
-            <textarea name="__maclist" id="__maclist" style="width:98%; height: 200px;"><%
+            <textarea name="__maclist" id="__maclist" style="width:98%; height: 200px;" placeholder="# 1. 每行一个 MAC 地址。&#10;# 2. 空行将被忽略。&#10;# 3. 以 # 开头的行将被忽略。&#10;# 4. 无效的 MAC 地址将被忽略。&#10;&#10;11:22:33:44:55:66&#10;AA:BB:CC:DD:EE:FF&#10;11:22:33:aa:bb:cc"><%
             local list = cfgs["AccessControlList"..(vifidx-1)] or ""
             write(table.concat(list:split(";"), "\n"))
             %></textarea>
